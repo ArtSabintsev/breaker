@@ -507,11 +507,7 @@ private struct SendDerived {
     var stalePriceQuoteRelative: String? {
         guard activeAmountForFiat != nil,
               let quote = walletStore.activeFiatPriceQuote else { return nil }
-        let age = Date().timeIntervalSince(quote.fetchedAt)
-        guard age >= 15 * 60 else { return nil }
-        let formatter = RelativeDateTimeFormatter()
-        formatter.unitsStyle = .abbreviated
-        return formatter.localizedString(for: quote.fetchedAt, relativeTo: Date())
+        return WalletPriceFormatting.staleQuoteRelativeString(fetchedAt: quote.fetchedAt)
     }
 
     var customFeeHighWarning: String? {
@@ -1367,11 +1363,6 @@ struct SendView: View {
         isWalletSwitcherPresented = false
         isAddWalletPresented = false
         focusedField = nil
-    }
-
-    private func resetForm() {
-        dismissLocalTransientState()
-        draft.reset(preferSatsDisplay: preferSatsDisplay)
     }
 
     private func triggerLightHaptic() {

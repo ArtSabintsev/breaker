@@ -29,11 +29,6 @@ struct InstallSentinelStatus: Equatable, Sendable {
             && !hasSentinelFile
             && !hasLocalDatabase
     }
-
-    /// `true` when at least one local install marker is present.
-    var isExistingInstall: Bool {
-        hasUserDefaultsMarker || hasSentinelFile || hasLocalDatabase
-    }
 }
 
 /// Triple-redundant local install sentinel and backup-exclusion utility for Breaker.
@@ -193,13 +188,6 @@ final class InstallSentinel: @unchecked Sendable {
         } catch {
             Self.logger.error("Failed to persist install sentinel file: \(error.localizedDescription, privacy: .private)")
         }
-    }
-
-    /// Returns the expected file URL of `Application Support/Breaker/install.sentinel`, if resolvable.
-    func sentinelFileURL() -> URL? {
-        resolveApplicationSupportDirectory(createIfMissing: false)?
-            .appendingPathComponent(Self.breakerDirectoryName, isDirectory: true)
-            .appendingPathComponent(Self.sentinelFileName, isDirectory: false)
     }
 
     // MARK: - iCloud & Finder Backup Exclusion

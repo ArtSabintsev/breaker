@@ -1048,18 +1048,6 @@ final class AppLockManager: ObservableObject {
         #endif
     }
 
-    var activeLockSummary: String {
-        guard isLockEnabled else { return "Off" }
-        if isBiometryAvailable {
-            return biometryDisplayName
-        }
-        #if os(macOS)
-        return "Mac Password"
-        #else
-        return "Device Passcode"
-        #endif
-    }
-
     var lockToggleTitle: String {
         if isBiometryAvailable {
             return "Require \(biometryDisplayName)"

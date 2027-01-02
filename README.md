@@ -9,7 +9,7 @@
 
 **Keep Bitcoin on your iPhone, iPad, and Mac, safely.**
 
-iOS 17+ &nbsp;&middot;&nbsp; iPadOS 17+ &nbsp;&middot;&nbsp; macOS 14+ &nbsp;&middot;&nbsp; App Store versions coming soon
+iOS 17+ &nbsp;&middot;&nbsp; iPadOS 17+ &nbsp;&middot;&nbsp; macOS 14+ (Apple Silicon) &nbsp;&middot;&nbsp; App Store versions coming soon
 
 [Website](https://goldranger.xyz/apps/breaker/) &nbsp;&middot;&nbsp;
 [Docs](https://goldranger.xyz/apps/breaker/docs/) &nbsp;&middot;&nbsp;
@@ -50,7 +50,7 @@ iOS 17+ &nbsp;&middot;&nbsp; iPadOS 17+ &nbsp;&middot;&nbsp; macOS 14+ &nbsp;&mi
 
 ## Quick Start
 
-Requires macOS 14+, Xcode 16.2+, Rust (`rustup`), and Python 3. Build the pinned native frameworks once, run the tests, and open the project:
+Requires macOS 14+ on Apple Silicon, Xcode 16.2+, Rust (`rustup`), and Python 3. Build the pinned native frameworks once, run the tests, and open the project:
 
 ```bash
 ./scripts/build-slim-bdk.sh

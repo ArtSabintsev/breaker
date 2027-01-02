@@ -4,7 +4,9 @@ Copyright attribution and upstream license notices
 This local Swift package (`Packages/TorSlim`) provides a drop-in, size-optimized
 replacement for `iCepa/Tor.framework`'s `CTorNoLzma` product (exposing both the
 `CTorNoLzma` and `TorCore` Objective-C modules), backed by a locally built
-static `tor-slim.xcframework` generated reproducibly by `scripts/build-slim-tor.sh`.
+static `tor-slim.xcframework` for iOS (`arm64`), iOS Simulator (`arm64` +
+`x86_64`), and Apple Silicon macOS (`arm64`) generated reproducibly by
+`scripts/build-slim-tor.sh`.
 
 ================================================================================
 1. Upstream C Libraries (compiled into `tor-slim.xcframework`)
@@ -65,7 +67,7 @@ Relative to `iCepa/Tor.framework` 409.18.1 `tor-nolzma.xcframework`:
      of exported symbol trie overhead in `__LINKEDIT`, while preserving stack
      canaries and ARM64 branch protection.
   2. Configured OpenSSL 4.1.1 with `no-asm` (matching upstream Tor.framework's
-     macOS arm64/x86_64 and iOS Simulator x86_64 builds) and disabled unused
+     macOS arm64 and iOS Simulator x86_64 builds) and disabled unused
      protocols, ciphers, KDFs, post-quantum algorithms, error string tables,
      and file paths (`no-shared no-module no-dso no-autoload-config no-legacy
      no-apps no-docs no-tests no-demos no-ui-console no-async no-comp no-zlib

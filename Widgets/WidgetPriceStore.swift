@@ -92,24 +92,6 @@ struct BitcoinPriceWidgetSnapshot: Equatable, Sendable {
         return history.priceChange
     }
 
-    /// Signed percentage change from period open to the active point.
-    var displayedPercentChange: Double? {
-        guard let history = effectiveHistory else { return nil }
-        if let point = inspectedPoint {
-            return history.percentChange(to: point)
-        }
-        return history.percentChange
-    }
-
-    /// Signed dollar delta string (e.g. `"+$1,420.50"`).
-    var formattedDisplayedPriceChange: String? {
-        guard let history = effectiveHistory else { return nil }
-        if let point = inspectedPoint {
-            return history.formattedPriceChange(to: point)
-        }
-        return history.formattedPriceChange
-    }
-
     /// Signed percentage delta string (e.g. `"+1.48%"`).
     var formattedDisplayedPercentChange: String? {
         guard let history = effectiveHistory else { return nil }
@@ -227,7 +209,6 @@ actor WidgetPriceStore {
         static let legacySelectedTimeframe = "breaker.widget.btcPrice.selectedTimeframe"
         static let legacyInspectMode = "breaker.widget.btcPrice.inspectMode"
         static let legacyLastRefreshAt = "breaker.widget.btcPrice.lastRefreshAt"
-        static let legacyDeferNetworkFetchUntil = "breaker.widget.btcPrice.deferNetworkFetchUntil"
 
         static func selectedTimeframe(for currency: FiatCurrency) -> String {
             "breaker.widget.btcPrice.\(currency.rawValue).selectedTimeframe"
@@ -489,20 +470,6 @@ actor WidgetPriceStore {
     }
 
     // MARK: - Public Store API
-
-    /// Returns the latest locally cached snapshot with zero network activity.
-    func cachedSnapshot(
-        currency: FiatCurrency = .usd,
-        now: Date = Date()
-    ) -> BitcoinPriceWidgetSnapshot {
-        ensureDiskCacheLoaded(now: now)
-        pruneExpiredCache(now: now)
-        return buildSnapshot(
-            currency: currency,
-            timeframe: Self.readSelectedTimeframe(for: currency),
-            inspectMode: Self.readInspectMode(for: currency)
-        )
-    }
 
     /// Loads a snapshot for `currency` and its currently selected timeframe, serving fresh cached
     /// data immediately unless `forceRefresh` is `true` or the active timeframe / spot quote needs updating.

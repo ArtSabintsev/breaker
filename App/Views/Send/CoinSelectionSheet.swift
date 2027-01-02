@@ -31,34 +31,8 @@ struct CoinSelectionSheet: View {
     @State private var copiedOutpointID: String?
     @State private var copyFeedbackTask: Task<Void, Never>?
     @State private var staleSelectionNotice: String?
-    @State private var cachedPartitionKey: UTXOPartitionKey?
-    @State private var cachedPartition: UTXOPartitionSnapshot = .empty
-
-    private struct UTXOPartitionKey: Equatable {
-        let utxos: [WalletUTXO]
-        let labelsRevision: UInt64
-        let sortOrder: WalletUTXOSortOrder
-    }
-
-    private struct UTXOPartitionSnapshot {
-        let confirmed: [WalletUTXO]
-        let unconfirmed: [WalletUTXO]
-        let frozen: [WalletUTXO]
-        let immature: [WalletUTXO]
-        let unfrozenSpendable: [WalletUTXO]
-        let spendableOutpointSet: Set<UTXOOutpoint>
-        let confirmedOutpointSet: Set<UTXOOutpoint>
-
-        static let empty = UTXOPartitionSnapshot(
-            confirmed: [],
-            unconfirmed: [],
-            frozen: [],
-            immature: [],
-            unfrozenSpendable: [],
-            spendableOutpointSet: [],
-            confirmedOutpointSet: []
-        )
-    }
+    @State private var cachedPartitionKey: WalletUTXOPartitionKey?
+    @State private var cachedPartition: WalletUTXOPartitionSnapshot = .empty
 
     private var sortOrder: WalletUTXOSortOrder {
         get { WalletUTXOSortOrder(rawValue: sortOrderRawValue) ?? .largestFirst }
@@ -105,72 +79,37 @@ struct CoinSelectionSheet: View {
         WalletTheme.accentTextColor(for: walletStore.serverConfig.network, colorScheme: colorScheme)
     }
 
-    private var currentPartitionKey: UTXOPartitionKey {
-        UTXOPartitionKey(
+    private var currentPartitionKey: WalletUTXOPartitionKey {
+        WalletUTXOPartitionKey(
             utxos: walletStore.utxos,
             labelsRevision: walletStore.walletLabelsRevision,
             sortOrder: sortOrder
         )
     }
 
-    private var partition: UTXOPartitionSnapshot {
+    private var partition: WalletUTXOPartitionSnapshot {
         if cachedPartitionKey == currentPartitionKey {
             return cachedPartition
         }
-        return computePartition(for: currentPartitionKey)
-    }
-
-    private func computePartition(for key: UTXOPartitionKey) -> UTXOPartitionSnapshot {
-        let frozenSet = walletStore.walletLabels.frozenOutpoints
-        var confirmedRaw: [WalletUTXO] = []
-        var unconfirmedRaw: [WalletUTXO] = []
-        var frozenRaw: [WalletUTXO] = []
-        var immatureRaw: [WalletUTXO] = []
-        var spendableRaw: [WalletUTXO] = []
-        confirmedRaw.reserveCapacity(key.utxos.count)
-        spendableRaw.reserveCapacity(key.utxos.count)
-
-        for utxo in key.utxos {
-            if frozenSet.contains(utxo.outpoint) {
-                frozenRaw.append(utxo)
-            } else if utxo.isConfirmed {
-                confirmedRaw.append(utxo)
-                spendableRaw.append(utxo)
-            } else if utxo.isUnconfirmed {
-                unconfirmedRaw.append(utxo)
-                spendableRaw.append(utxo)
-            } else if utxo.isImmature {
-                immatureRaw.append(utxo)
-            }
-        }
-
-        let confirmed = WalletUTXOSortOrder.sorted(confirmedRaw, by: key.sortOrder)
-        let unconfirmed = WalletUTXOSortOrder.sorted(unconfirmedRaw, by: key.sortOrder)
-        let frozen = WalletUTXOSortOrder.sorted(frozenRaw, by: key.sortOrder)
-        let immature = WalletUTXOSortOrder.sorted(immatureRaw, by: key.sortOrder)
-        let unfrozenSpendable = WalletUTXOSortOrder.sorted(spendableRaw, by: key.sortOrder)
-        return UTXOPartitionSnapshot(
-            confirmed: confirmed,
-            unconfirmed: unconfirmed,
-            frozen: frozen,
-            immature: immature,
-            unfrozenSpendable: unfrozenSpendable,
-            spendableOutpointSet: Set(unfrozenSpendable.map(\.outpoint)),
-            confirmedOutpointSet: Set(confirmed.map(\.outpoint))
+        return WalletUTXOPartitionSnapshot.compute(
+            for: currentPartitionKey,
+            frozenOutpoints: walletStore.walletLabels.frozenOutpoints
         )
     }
 
     private func refreshPartitionCache() {
         let key = currentPartitionKey
         guard cachedPartitionKey != key else { return }
-        cachedPartition = computePartition(for: key)
+        cachedPartition = WalletUTXOPartitionSnapshot.compute(
+            for: key,
+            frozenOutpoints: walletStore.walletLabels.frozenOutpoints
+        )
         cachedPartitionKey = key
     }
 
     private var confirmedUTXOs: [WalletUTXO] { partition.confirmed }
     private var unconfirmedUTXOs: [WalletUTXO] { partition.unconfirmed }
     private var frozenUTXOs: [WalletUTXO] { partition.frozen }
-    private var immatureUTXOs: [WalletUTXO] { partition.immature }
     private var spendableOutpointSet: Set<UTXOOutpoint> { partition.spendableOutpointSet }
     private var confirmedOutpointSet: Set<UTXOOutpoint> { partition.confirmedOutpointSet }
 
@@ -206,10 +145,6 @@ struct CoinSelectionSheet: View {
 
     private var selectedIncludesTrustedPending: Bool {
         orderedSelectedUTXOs.contains(where: \.isTrustedPending)
-    }
-
-    private var allConfirmedSelected: Bool {
-        !confirmedOutpointSet.isEmpty && effectiveDraftSelection == confirmedOutpointSet
     }
 
     private var assessment: SendFundingAssessment {
@@ -470,7 +405,7 @@ struct CoinSelectionSheet: View {
     // MARK: - Quick Actions Strip
 
     private func quickActionsBar(
-        snapshot: UTXOPartitionSnapshot,
+        snapshot: WalletUTXOPartitionSnapshot,
         activeSelection: Set<UTXOOutpoint>
     ) -> some View {
         ViewThatFits(in: .horizontal) {
@@ -487,7 +422,7 @@ struct CoinSelectionSheet: View {
 
     @ViewBuilder
     private func quickActionPills(
-        snapshot: UTXOPartitionSnapshot,
+        snapshot: WalletUTXOPartitionSnapshot,
         activeSelection: Set<UTXOOutpoint>
     ) -> some View {
         let allConfirmed = !snapshot.confirmedOutpointSet.isEmpty

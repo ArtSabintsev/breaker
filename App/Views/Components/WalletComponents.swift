@@ -1731,6 +1731,220 @@ struct WalletReceiptDivider: View {
     }
 }
 
+/// Expandable Transaction ID receipt row with 1-tap inline copy, VoiceOver character-by-character
+/// spelling, and smooth full-TXID disclosure shared by `SendSuccessView` and `TransactionCelebrationView`.
+struct WalletExpandableTxidReceiptRow: View {
+    let txid: String
+    var verticalPadding: CGFloat = 4
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    @State private var showFullTxid = false
+    @State private var copiedTxidInline = false
+    @State private var copyFeedbackTask: Task<Void, Never>?
+
+    private var abbreviatedTxid: String {
+        guard txid.count > 14 else { return txid }
+        return "\(txid.prefix(6))\u{2026}\(txid.suffix(6))"
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack(alignment: .center, spacing: 8) {
+                Button {
+                    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
+                        showFullTxid.toggle()
+                    }
+                } label: {
+                    HStack(spacing: 8) {
+                        Text("Transaction ID")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: !dynamicTypeSize.isAccessibilitySize, vertical: false)
+
+                        Spacer(minLength: 6)
+
+                        Text(abbreviatedTxid)
+                            .font(.footnote.monospaced().weight(.medium))
+                            .foregroundStyle(.primary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+
+                        Image(systemName: "chevron.right")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .rotationEffect(.degrees(showFullTxid ? 90 : 0))
+                            .accessibilityHidden(true)
+                    }
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(
+                    WalletAccessibility.spelledOutIdentifier(
+                        prefix: "Transaction ID",
+                        identifier: txid
+                    )
+                )
+                .accessibilityValue(showFullTxid ? "Expanded" : "Collapsed")
+                .accessibilityHint(
+                    showFullTxid ? "Collapses full transaction ID" : "Expands full transaction ID"
+                )
+
+                if copiedTxidInline {
+                    WalletStatusBadge("Copied", tone: .emerald, size: .compact, systemImage: "checkmark")
+                } else {
+                    WalletIconCircleButton(
+                        systemImage: "doc.on.doc",
+                        accessibilityLabel: "Copy transaction ID"
+                    ) {
+                        copyTxidInline()
+                    }
+                }
+            }
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.16), value: copiedTxidInline)
+            .padding(.horizontal, 16)
+            .padding(.vertical, verticalPadding)
+
+            if showFullTxid {
+                WalletReceiptDivider(leadingInset: 16)
+
+                Text(txid)
+                    .font(.footnote.monospaced().weight(.medium))
+                    .lineSpacing(4)
+                    .textSelection(.enabled)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityLabel(
+                        WalletAccessibility.spelledOutIdentifier(
+                            prefix: "Transaction ID",
+                            identifier: txid
+                        )
+                    )
+                    .padding(12)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(WalletTheme.recessedBackground)
+                    .clipShape(RoundedRectangle(cornerRadius: WalletTheme.insetCornerRadius, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: WalletTheme.insetCornerRadius, style: .continuous)
+                            .strokeBorder(WalletTheme.cardBorder, lineWidth: 1)
+                    )
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 12)
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
+            }
+        }
+        .onDisappear {
+            copyFeedbackTask?.cancel()
+            copyFeedbackTask = nil
+        }
+    }
+
+    private func copyTxidInline() {
+        ClipboardManager.shared.copy(txid, isSensitive: false)
+        #if os(iOS)
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        #endif
+        copiedTxidInline = true
+        WalletAccessibility.announce("Copied transaction ID")
+        copyFeedbackTask?.cancel()
+        copyFeedbackTask = Task {
+            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            guard !Task.isCancelled else { return }
+            copiedTxidInline = false
+        }
+    }
+}
+
+/// Shared UTXO partition cache key and snapshot used by `CoinSelectionSheet` and `ConsolidateCoinsSheet`.
+struct WalletUTXOPartitionKey: Equatable {
+    let utxos: [WalletUTXO]
+    let labelsRevision: UInt64
+    let sortOrder: WalletUTXOSortOrder
+}
+
+struct WalletUTXOPartitionSnapshot {
+    let confirmed: [WalletUTXO]
+    let unconfirmed: [WalletUTXO]
+    let frozen: [WalletUTXO]
+    let immature: [WalletUTXO]
+    let unfrozenSpendable: [WalletUTXO]
+    let spendableOutpointSet: Set<UTXOOutpoint>
+    let confirmedOutpointSet: Set<UTXOOutpoint>
+
+    static let empty = WalletUTXOPartitionSnapshot(
+        confirmed: [],
+        unconfirmed: [],
+        frozen: [],
+        immature: [],
+        unfrozenSpendable: [],
+        spendableOutpointSet: [],
+        confirmedOutpointSet: []
+    )
+
+    static func compute(
+        for key: WalletUTXOPartitionKey,
+        frozenOutpoints: Set<UTXOOutpoint>
+    ) -> WalletUTXOPartitionSnapshot {
+        var confirmedRaw: [WalletUTXO] = []
+        var unconfirmedRaw: [WalletUTXO] = []
+        var frozenRaw: [WalletUTXO] = []
+        var immatureRaw: [WalletUTXO] = []
+        var spendableRaw: [WalletUTXO] = []
+        confirmedRaw.reserveCapacity(key.utxos.count)
+        spendableRaw.reserveCapacity(key.utxos.count)
+
+        for utxo in key.utxos {
+            if frozenOutpoints.contains(utxo.outpoint) {
+                frozenRaw.append(utxo)
+            } else if utxo.isConfirmed {
+                confirmedRaw.append(utxo)
+                spendableRaw.append(utxo)
+            } else if utxo.isUnconfirmed {
+                unconfirmedRaw.append(utxo)
+                spendableRaw.append(utxo)
+            } else if utxo.isImmature {
+                immatureRaw.append(utxo)
+            }
+        }
+
+        let confirmed = WalletUTXOSortOrder.sorted(confirmedRaw, by: key.sortOrder)
+        let unconfirmed = WalletUTXOSortOrder.sorted(unconfirmedRaw, by: key.sortOrder)
+        let frozen = WalletUTXOSortOrder.sorted(frozenRaw, by: key.sortOrder)
+        let immature = WalletUTXOSortOrder.sorted(immatureRaw, by: key.sortOrder)
+        let unfrozenSpendable = WalletUTXOSortOrder.sorted(spendableRaw, by: key.sortOrder)
+        return WalletUTXOPartitionSnapshot(
+            confirmed: confirmed,
+            unconfirmed: unconfirmed,
+            frozen: frozen,
+            immature: immature,
+            unfrozenSpendable: unfrozenSpendable,
+            spendableOutpointSet: Set(unfrozenSpendable.map(\.outpoint)),
+            confirmedOutpointSet: Set(confirmed.map(\.outpoint))
+        )
+    }
+}
+
+/// Cached relative-time formatter for stale fiat price quote indicators (avoids allocating
+/// a new `RelativeDateTimeFormatter` on every SwiftUI body evaluation).
+@MainActor
+enum WalletPriceFormatting {
+    private static let staleQuoteFormatter: RelativeDateTimeFormatter = {
+        let formatter = RelativeDateTimeFormatter()
+        formatter.unitsStyle = .abbreviated
+        return formatter
+    }()
+
+    static func staleQuoteRelativeString(
+        fetchedAt: Date,
+        now: Date = Date(),
+        staleThresholdSeconds: TimeInterval = 15 * 60
+    ) -> String? {
+        guard now.timeIntervalSince(fetchedAt) >= staleThresholdSeconds else { return nil }
+        return staleQuoteFormatter.localizedString(for: fetchedAt, relativeTo: now)
+    }
+}
+
 /// Standardized Breaker reveal cover replacing system `.ultraThinMaterial` overlays
 /// over blurred recovery words and private keys (`SeedBackupSheet`, `WIFBackupSheet`, `CreateSeedView`).
 struct WalletRevealOverlay: View {
@@ -1860,10 +2074,6 @@ struct BroadcastRouteBadge: View {
             case .localNode: return "checkmark.shield.fill"
             case .directTLS: return "network"
             }
-        }
-
-        var isPrivate: Bool {
-            self == .tor || self == .localNode
         }
 
         init(broadcastRoute: BroadcastRoute) {

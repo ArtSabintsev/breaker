@@ -115,7 +115,6 @@ private struct HomeLayoutMetrics: Equatable {
 struct HomeView: View {
     private typealias ActivityFilter = HomeActivityFilter
     private typealias LayoutMetrics = HomeLayoutMetrics
-    private typealias ActivityCardState = HomeActivityCardState
 
     let onOpenReceive: () -> Void
     let onOpenSend: () -> Void

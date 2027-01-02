@@ -27,12 +27,12 @@ Out of scope by design:
 
 ### Prerequisites
 
-- **macOS 14.0+** with **Xcode 16.2+** (iOS 18.2 / macOS 15.2 SDKs; runtime deployment targets remain **iOS 17.0+** and **macOS 14.0+**)
+- **macOS 14.0+ on Apple Silicon** with **Xcode 16.2+** (iOS 18.2 / macOS 15.2 SDKs; runtime deployment targets are **iOS 17.0+** and Apple Silicon **macOS 14.0+**)
 - **Rust toolchain** (`rustup` and `cargo`) and **Python 3** to build `Packages/BitcoinDevKitSlim/bdkFFI.xcframework`, plus standard macOS Xcode Command Line Tools (`clang`, `make`, `perl`, `curl`) to build `Packages/TorSlim/tor-slim.xcframework`
 
 ### 1. Build `BitcoinDevKitSlim` & `TorSlim`
 
-Both [`Packages/BitcoinDevKitSlim`](Packages/BitcoinDevKitSlim/NOTICE) (compiled from pinned [`bitcoindevkit/bdk-ffi` `v3.2.0`](https://github.com/bitcoindevkit/bdk-ffi/tree/v3.2.0) via [`scripts/build-slim-bdk.sh`](scripts/build-slim-bdk.sh), which automatically installs the 5 Apple Rust targets via `rustup`) and [`Packages/TorSlim`](Packages/TorSlim/NOTICE) (compiled from SHA-256-pinned [Tor](https://gitlab.torproject.org/tpo/core/tor) `0.4.9.18`, [OpenSSL](https://github.com/openssl/openssl) `4.1.1`, and [libevent](https://libevent.org/) `2.1.13-stable` via [`scripts/build-slim-tor.sh`](scripts/build-slim-tor.sh), supporting `TOR_SLIM_TARBALL_CACHE` for local tarball reuse) generate local XCFrameworks that are not checked into git:
+Both [`Packages/BitcoinDevKitSlim`](Packages/BitcoinDevKitSlim/NOTICE) (compiled from pinned [`bitcoindevkit/bdk-ffi` `v3.2.0`](https://github.com/bitcoindevkit/bdk-ffi/tree/v3.2.0) via [`scripts/build-slim-bdk.sh`](scripts/build-slim-bdk.sh), which installs the 4 Apple Rust targets for iOS `arm64`, iOS Simulator `arm64`/`x86_64`, and macOS `arm64` via `rustup`) and [`Packages/TorSlim`](Packages/TorSlim/NOTICE) (compiled from SHA-256-pinned [Tor](https://gitlab.torproject.org/tpo/core/tor) `0.4.9.18`, [OpenSSL](https://github.com/openssl/openssl) `4.1.1`, and [libevent](https://libevent.org/) `2.1.13-stable` via [`scripts/build-slim-tor.sh`](scripts/build-slim-tor.sh), supporting `TOR_SLIM_TARBALL_CACHE` for local tarball reuse) generate local XCFrameworks that are not checked into git:
 
 ```bash
 ./scripts/build-slim-bdk.sh

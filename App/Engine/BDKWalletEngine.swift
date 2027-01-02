@@ -5174,15 +5174,6 @@ actor BDKWalletEngine {
         lastSignedFeeSatoshis = nil
     }
 
-    /// Clears any cached `lastSignedTransaction` matching `txid` so `rebroadcastLastSignedTransaction`
-    /// can never accidentally re-broadcast a superseded lower-fee transaction.
-    private func clearPendingSignedPaymentIfMatching(txid: String) {
-        let normalized = txid.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        if lastSignedTxid?.lowercased() == normalized {
-            clearPendingSignedPayment()
-        }
-    }
-
     /// Computes overflow-safe estimated signed weight and vsize for an unsigned transaction
     /// using the active wallet's script type (`BIP84`, `BIP86`, `BIP49`, or `BIP44`).
     private func estimatedSignedWeightAndVsize(for unsignedTx: Transaction) throws -> (weightWU: UInt64, vsize: UInt64) {

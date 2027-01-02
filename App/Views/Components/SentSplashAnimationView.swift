@@ -643,3 +643,16 @@ struct SentLiquidSplashOverlay: View {
         onSettled()
     }
 }
+
+/// Shared `PreferenceKey` measuring the settled `SentLiquidHeaderMark` frame in stage coordinates
+/// so `SentLiquidSplashOverlay` glides directly into the header with zero jump.
+struct TransactionSplashHeaderMarkFramePreferenceKey: PreferenceKey {
+    static let defaultValue: CGRect = .zero
+
+    static func reduce(value: inout CGRect, nextValue: () -> CGRect) {
+        let next = nextValue()
+        if next.width > 0 && next.height > 0 {
+            value = next
+        }
+    }
+}

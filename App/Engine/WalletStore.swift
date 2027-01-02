@@ -427,11 +427,6 @@ final class WalletStore: ObservableObject {
         return chainTipHeight
     }
 
-    /// Remaining Bitcoin blocks until Travel Lock expires, or `nil` when inactive, offline, or mismatched network.
-    var travelLockRemainingBlocks: UInt32? {
-        travelLockPolicy?.remainingBlocks(currentTipHeight: travelLockSyncedTipHeight)
-    }
-
     /// `true` only when Travel Lock is active and the synced tip height on `policy.network`
     /// has reached `unlockBlockHeight`.
     var isTravelLockTimeLockSatisfied: Bool {
@@ -610,10 +605,6 @@ final class WalletStore: ObservableObject {
         }
     }
 
-    var activeWalletTypeLabel: String {
-        activeWallet?.typeLabel ?? activeWalletKind.shortLabel
-    }
-
     var hasMultipleWallets: Bool {
         wallets.count > 1
     }
@@ -701,11 +692,6 @@ final class WalletStore: ObservableObject {
         SavedAddressBook.entries(in: savedAddresses, for: serverConfig.network)
     }
 
-    /// Next queued live transaction celebration event in FIFO order without removing it.
-    var nextPendingCelebration: TransactionCelebrationEvent? {
-        celebrationDetector.nextPendingEvent
-    }
-
     /// Pops and returns the next queued live transaction celebration event in FIFO order if it
     /// still belongs to the currently active wallet and network, discarding stale cross-scope items.
     func dequeueNextCelebration() -> TransactionCelebrationEvent? {
@@ -716,13 +702,6 @@ final class WalletStore: ObservableObject {
             }
         }
         return nil
-    }
-
-    /// Clears queued live transaction celebrations without resetting the active baseline or
-    /// session-level deduplication history.
-    func clearPendingCelebrations() {
-        celebrationDetector.clearPendingQueue()
-        syncPendingCelebrationCount()
     }
 
     private func syncPendingCelebrationCount() {
@@ -5855,14 +5834,6 @@ final class WalletStore: ObservableObject {
         }
     }
 
-    /// Freezes or unfreezes a UTXO outpoint, immediately updating `balance` (`frozen` and `spendable`)
-    /// and persisting encrypted-at-rest metadata for `(walletID, network)`.
-    func setUTXOFrozen(_ frozen: Bool, for outpoint: UTXOOutpoint) throws {
-        try mutateActiveWalletLabels { labels in
-            try labels.setFrozen(frozen, for: outpoint)
-        }
-    }
-
     /// Toggles the frozen state of a UTXO outpoint and returns the new frozen state.
     @discardableResult
     func toggleUTXOFrozen(for outpoint: UTXOOutpoint) throws -> Bool {
@@ -5892,14 +5863,6 @@ final class WalletStore: ObservableObject {
             .trimmingCharacters(in: CharacterSet(charactersIn: "-"))
         let slug = safeWalletName.isEmpty ? "wallet" : String(safeWalletName.prefix(32))
         return "breaker-\(slug)-\(serverConfig.network.rawValue)-labels.jsonl"
-    }
-
-    /// Imports BIP-329 `.jsonl` data and non-destructively merges valid records for the active
-    /// `(walletID, network)` into local metadata.
-    func importBIP329Labels(from data: Data) throws -> (decoded: BIP329ImportResult, merged: WalletLabelMergeSummary) {
-        let decoded = try BIP329Codec.importJSONL(data, expectedNetwork: serverConfig.network)
-        let merged = try mergeDecodedBIP329Labels(decoded)
-        return (decoded, merged)
     }
 
     /// Merges a pre-decoded `BIP329ImportResult` (parsed off `@MainActor`) non-destructively into

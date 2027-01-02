@@ -4,7 +4,7 @@
 # of Tor 0.4.9.18, OpenSSL 4.1.1, and libevent 2.1.13-stable for:
 #   - iOS (arm64)
 #   - iOS Simulator (arm64 + x86_64)
-#   - macOS (arm64 + x86_64)
+#   - macOS (arm64)
 #
 # No autoconf/automake/glibtool required — uses upstream release tarballs with
 # pre-generated configure scripts and mandatory SHA-256 verification.
@@ -141,7 +141,6 @@ openssl_target() {
         iphonesimulator:arm64)  printf '%s' "iossimulator-arm64-xcrun" ;;
         iphonesimulator:x86_64) printf '%s' "iossimulator-x86_64-xcrun" ;;
         macosx:arm64)           printf '%s' "darwin64-arm64-cc" ;;
-        macosx:x86_64)          printf '%s' "darwin64-x86_64-cc" ;;
         *) echo "Error: unsupported OpenSSL target '${sdk}:${arch}'" >&2; exit 1 ;;
     esac
 }
@@ -400,16 +399,15 @@ stage_platform() {
     rewrite_headers "$stage_dir/Headers"
 }
 
-# Build all 5 Apple architecture slices.
+# Build all 4 Apple architecture slices.
 build_slice iphoneos        arm64  "$IOS_MIN"
 build_slice iphonesimulator arm64  "$IOS_MIN"
 build_slice iphonesimulator x86_64 "$IOS_MIN"
 build_slice macosx          arm64  "$MACOS_MIN"
-build_slice macosx          x86_64 "$MACOS_MIN"
 
 stage_platform iphoneos        thin
 stage_platform iphonesimulator fat
-stage_platform macosx          fat
+stage_platform macosx          thin
 
 echo "==> Creating Packages/TorSlim/tor-slim.xcframework"
 rm -rf "$PKG_DIR/tor-slim.xcframework"

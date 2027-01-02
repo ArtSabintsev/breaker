@@ -191,11 +191,7 @@ struct SendReviewView: View {
 
     private var stalePriceQuoteRelative: String? {
         guard let quote = walletStore.activeFiatPriceQuote else { return nil }
-        let age = Date().timeIntervalSince(quote.fetchedAt)
-        guard age >= 15 * 60 else { return nil }
-        let formatter = RelativeDateTimeFormatter()
-        formatter.unitsStyle = .abbreviated
-        return formatter.localizedString(for: quote.fetchedAt, relativeTo: Date())
+        return WalletPriceFormatting.staleQuoteRelativeString(fetchedAt: quote.fetchedAt)
     }
 
     var body: some View {

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reproducibly builds a size-optimized, network-hardened local Swift package
 # (Packages/BitcoinDevKitSlim) from pinned upstream bitcoindevkit/bdk-ffi v3.2.0
-# for iOS (arm64), iOS Simulator (arm64+x86_64), and macOS (arm64+x86_64).
+# for iOS (arm64), iOS Simulator (arm64+x86_64), and macOS (arm64).
 #
 # Upstream attribution:
 #   Bitcoin Dev Kit (`bdk-ffi` v3.2.0): https://github.com/bitcoindevkit/bdk-ffi
@@ -636,7 +636,7 @@ PY
 # `blocking-https-native`. If an audited lockfile for the patched workspace is provided
 # (via SLIM_CARGO_LOCK or scripts/bdk-ffi-v3.2.0-slim.Cargo.lock), enforce `cargo fetch --locked`
 # against it; otherwise resolve once, verify zero upstream crates were mutated and every newly
-# resolved crate carries a Cargo.lock SHA-256 checksum, then lock all 5 target builds offline.
+# resolved crate carries a Cargo.lock SHA-256 checksum, then lock all 4 target builds offline.
 SLIM_CARGO_LOCK="${SLIM_CARGO_LOCK:-$REPO_ROOT/scripts/bdk-ffi-v3.2.0-slim.Cargo.lock}"
 if [ -f "$SLIM_CARGO_LOCK" ]; then
     echo "Using audited patched Cargo.lock: $SLIM_CARGO_LOCK"
@@ -716,7 +716,7 @@ if [ -n "${WRITE_SLIM_CARGO_LOCK:-}" ]; then
     echo "Wrote resolved patched lockfile to $WRITE_SLIM_CARGO_LOCK"
 fi
 
-rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios aarch64-apple-darwin x86_64-apple-darwin
+rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios aarch64-apple-darwin
 
 export IPHONEOS_DEPLOYMENT_TARGET=16.0
 export MACOSX_DEPLOYMENT_TARGET=13.0
@@ -735,7 +735,7 @@ REMAP_FLAGS="--remap-path-prefix=${HOME}=/build --remap-path-prefix=${CARGO_HOME
 export RUSTFLAGS="${RUSTFLAGS:+${RUSTFLAGS} }${REMAP_FLAGS}"
 export CFLAGS="-Os -fno-asynchronous-unwind-tables -ffile-prefix-map=${REAL_WORK_DIR}=/src -ffile-prefix-map=${WORK_DIR}=/src -ffile-prefix-map=${CARGO_HOME_DIR}=/cargo -ffile-prefix-map=${HOME}=/build"
 
-for target in aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios aarch64-apple-darwin x86_64-apple-darwin; do
+for target in aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios aarch64-apple-darwin; do
     cargo build --locked --offline --package bdk-ffi --lib --profile release-smaller --target "$target"
     # Strip leftover DWARF and sysroot compiler_builtins LLVM bitcode sections while preserving
     # exported FFI symbols and the static archive symbol table.
@@ -792,16 +792,13 @@ mv "$PKG_DIR/Sources/BitcoinDevKit/BitcoinDevKitFFI.h" target/include/BitcoinDev
 mv "$PKG_DIR/Sources/BitcoinDevKit/BitcoinDevKitFFI.modulemap" target/include/BitcoinDevKitFFI/module.modulemap
 printf "\n" >> target/include/BitcoinDevKitFFI/module.modulemap
 
-mkdir -p target/lipo-ios-sim/release-smaller target/lipo-macos/release-smaller
+mkdir -p target/lipo-ios-sim/release-smaller
 lipo target/aarch64-apple-ios-sim/release-smaller/libbdkffi.a \
      target/x86_64-apple-ios/release-smaller/libbdkffi.a \
      -create -output target/lipo-ios-sim/release-smaller/libbdkffi.a
-lipo target/aarch64-apple-darwin/release-smaller/libbdkffi.a \
-     target/x86_64-apple-darwin/release-smaller/libbdkffi.a \
-     -create -output target/lipo-macos/release-smaller/libbdkffi.a
 
 xcodebuild -create-xcframework \
-  -library target/lipo-macos/release-smaller/libbdkffi.a \
+  -library target/aarch64-apple-darwin/release-smaller/libbdkffi.a \
   -headers target/include \
   -library target/aarch64-apple-ios/release-smaller/libbdkffi.a \
   -headers target/include \

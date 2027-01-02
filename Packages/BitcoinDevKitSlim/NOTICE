@@ -3,8 +3,9 @@ Copyright attribution and upstream license notices
 
 This local Swift package (`Packages/BitcoinDevKitSlim`) contains UniFFI-generated
 Swift bindings and (when built locally via `scripts/build-slim-bdk.sh`) a
-size-optimized, network-hardened binary XCFramework compiled from upstream
-Bitcoin Dev Kit:
+size-optimized, network-hardened binary XCFramework for iOS (`arm64`), iOS
+Simulator (`arm64` + `x86_64`), and Apple Silicon macOS (`arm64`) compiled from
+upstream Bitcoin Dev Kit:
 
   Upstream project: Bitcoin Dev Kit (`bitcoindevkit/bdk-ffi`)
   Upstream version: v3.2.0

@@ -29,9 +29,6 @@ struct TransactionCelebrationView: View {
     @State private var didInitializeDisplayUnit = false
     @State private var splashSettled = false
     @State private var headerMarkFrame: CGRect = .zero
-    @State private var showFullTxid = false
-    @State private var copiedTxidInline = false
-    @State private var copyFeedbackTask: Task<Void, Never>?
     @State private var navigationPath: [String] = []
 
     /// Tracks live confirmation updates while the celebration sheet remains open,
@@ -67,9 +64,6 @@ struct TransactionCelebrationView: View {
                 displayUnit: $displayUnit,
                 splashSettled: $splashSettled,
                 headerMarkFrame: $headerMarkFrame,
-                showFullTxid: $showFullTxid,
-                copiedTxidInline: copiedTxidInline,
-                onCopyTxid: { copyTxidInline() },
                 onDone: onDone
             )
             .navigationTitle("")
@@ -108,24 +102,6 @@ struct TransactionCelebrationView: View {
                 splashSettled = true
             }
         }
-        .onDisappear {
-            copyFeedbackTask?.cancel()
-        }
-    }
-
-    private func copyTxidInline() {
-        ClipboardManager.shared.copy(liveTransaction.txid, isSensitive: false)
-        #if os(iOS)
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
-        #endif
-        copiedTxidInline = true
-        WalletAccessibility.announce("Copied transaction ID")
-        copyFeedbackTask?.cancel()
-        copyFeedbackTask = Task {
-            try? await Task.sleep(nanoseconds: 3_000_000_000)
-            guard !Task.isCancelled else { return }
-            copiedTxidInline = false
-        }
     }
 }
 
@@ -137,9 +113,6 @@ private struct TransactionCelebrationStageView: View {
     @Binding var displayUnit: BitcoinAmount.Unit
     @Binding var splashSettled: Bool
     @Binding var headerMarkFrame: CGRect
-    @Binding var showFullTxid: Bool
-    let copiedTxidInline: Bool
-    let onCopyTxid: () -> Void
     let onDone: () -> Void
 
     @EnvironmentObject private var walletStore: WalletStore
@@ -219,7 +192,7 @@ private struct TransactionCelebrationStageView: View {
                         .background {
                             GeometryReader { markGeo in
                                 Color.clear.preference(
-                                    key: CelebrationHeaderMarkFramePreferenceKey.self,
+                                    key: TransactionSplashHeaderMarkFramePreferenceKey.self,
                                     value: markGeo.frame(in: .named(Self.stageCoordinateSpaceName))
                                 )
                             }
@@ -274,10 +247,7 @@ private struct TransactionCelebrationStageView: View {
                     TransactionCelebrationReceiptCard(
                         event: event,
                         liveTransaction: liveTransaction,
-                        activeAccent: activeAccent,
-                        showFullTxid: $showFullTxid,
-                        copiedTxidInline: copiedTxidInline,
-                        onCopyTxid: onCopyTxid
+                        activeAccent: activeAccent
                     )
 
                     NavigationLink(value: liveTransaction.txid) {
@@ -327,7 +297,7 @@ private struct TransactionCelebrationStageView: View {
             }
         }
         .coordinateSpace(name: Self.stageCoordinateSpaceName)
-        .onPreferenceChange(CelebrationHeaderMarkFramePreferenceKey.self) { frame in
+        .onPreferenceChange(TransactionSplashHeaderMarkFramePreferenceKey.self) { frame in
             if frame.width > 1 && frame.height > 1 {
                 headerMarkFrame = frame
             }
@@ -339,20 +309,9 @@ private struct TransactionCelebrationReceiptCard: View {
     let event: TransactionCelebrationEvent
     let liveTransaction: WalletTransactionItem
     let activeAccent: Color
-    @Binding var showFullTxid: Bool
-    let copiedTxidInline: Bool
-    let onCopyTxid: () -> Void
 
     @EnvironmentObject private var walletStore: WalletStore
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    private var abbreviatedTxid: String {
-        let txid = liveTransaction.txid
-        guard txid.count > 14 else { return txid }
-        return "\(txid.prefix(6))\u{2026}\(txid.suffix(6))"
-    }
 
     var body: some View {
         WalletGroupedCard {
@@ -437,91 +396,10 @@ private struct TransactionCelebrationReceiptCard: View {
 
                 WalletReceiptDivider(leadingInset: 16)
 
-                // Transaction ID row with 1-tap inline copy + expandable full TXID
-                VStack(spacing: 0) {
-                    HStack(alignment: .center, spacing: 8) {
-                        Button {
-                            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
-                                showFullTxid.toggle()
-                            }
-                        } label: {
-                            HStack(spacing: 8) {
-                                Text("Transaction ID")
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
-                                    .fixedSize(horizontal: !dynamicTypeSize.isAccessibilitySize, vertical: false)
-
-                                Spacer(minLength: 6)
-
-                                Text(abbreviatedTxid)
-                                    .font(.footnote.monospaced().weight(.medium))
-                                    .foregroundStyle(.primary)
-                                    .lineLimit(1)
-                                    .minimumScaleFactor(0.8)
-
-                                Image(systemName: "chevron.right")
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(.secondary)
-                                    .rotationEffect(.degrees(showFullTxid ? 90 : 0))
-                                    .accessibilityHidden(true)
-                            }
-                            .frame(minHeight: 44)
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(
-                            WalletAccessibility.spelledOutIdentifier(
-                                prefix: "Transaction ID",
-                                identifier: liveTransaction.txid
-                            )
-                        )
-                        .accessibilityValue(showFullTxid ? "Expanded" : "Collapsed")
-                        .accessibilityHint(
-                            showFullTxid ? "Collapses full transaction ID" : "Expands full transaction ID"
-                        )
-
-                        if copiedTxidInline {
-                            WalletStatusBadge("Copied", tone: .emerald, size: .compact, systemImage: "checkmark")
-                        } else {
-                            WalletIconCircleButton(
-                                systemImage: "doc.on.doc",
-                                accessibilityLabel: "Copy transaction ID"
-                            ) {
-                                onCopyTxid()
-                            }
-                        }
-                    }
-                    .animation(reduceMotion ? nil : .easeOut(duration: 0.16), value: copiedTxidInline)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 4)
-
-                    if showFullTxid {
-                        WalletReceiptDivider(leadingInset: 16)
-
-                        Text(liveTransaction.txid)
-                            .font(.footnote.monospaced().weight(.medium))
-                            .lineSpacing(4)
-                            .textSelection(.enabled)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityLabel(
-                                WalletAccessibility.spelledOutIdentifier(
-                                    prefix: "Transaction ID",
-                                    identifier: liveTransaction.txid
-                                )
-                            )
-                            .padding(12)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(WalletTheme.recessedBackground)
-                            .clipShape(RoundedRectangle(cornerRadius: WalletTheme.insetCornerRadius, style: .continuous))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: WalletTheme.insetCornerRadius, style: .continuous)
-                                    .strokeBorder(WalletTheme.cardBorder, lineWidth: 1)
-                            )
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 12)
-                            .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
-                    }
-                }
+                WalletExpandableTxidReceiptRow(
+                    txid: liveTransaction.txid,
+                    verticalPadding: 4
+                )
             }
         }
     }
@@ -561,17 +439,6 @@ private struct TransactionCelebrationReceiptCard: View {
                 systemImage: "checkmark"
             )
             .accessibilityLabel("\(countLabel) confirmations, finalized")
-        }
-    }
-}
-
-private struct CelebrationHeaderMarkFramePreferenceKey: PreferenceKey {
-    static let defaultValue: CGRect = .zero
-
-    static func reduce(value: inout CGRect, nextValue: () -> CGRect) {
-        let next = nextValue()
-        if next.width > 0 && next.height > 0 {
-            value = next
         }
     }
 }

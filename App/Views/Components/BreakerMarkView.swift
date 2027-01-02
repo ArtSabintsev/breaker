@@ -7,7 +7,7 @@ import UIKit
 import AppKit
 #endif
 
-/// Motion intensity for `BreakerMarkView`.
+/// Motion intensity for `BreakerWordmarkView`.
 enum BreakerMarkMotion: Equatable {
     /// Completely static with zero timer or GPU overhead.
     case calm
@@ -15,29 +15,9 @@ enum BreakerMarkMotion: Equatable {
     case ambient
     /// Energetic left-to-right surge and foam sheen while syncing.
     case syncing
-    /// Stronger cresting swell with expanding tide rings for launch / loading states.
-    case cresting
 
     var isActive: Bool {
         self != .calm
-    }
-
-    var swellStrength: Double {
-        switch self {
-        case .calm: return 0
-        case .ambient: return 0.35
-        case .syncing: return 0.65
-        case .cresting: return 0.75
-        }
-    }
-
-    var speed: Double {
-        switch self {
-        case .calm: return 0
-        case .ambient: return 0.65
-        case .syncing: return 1.25
-        case .cresting: return 1.15
-        }
     }
 
     var sheenIntensity: Double {
@@ -45,279 +25,6 @@ enum BreakerMarkMotion: Equatable {
         case .calm: return 0
         case .ambient: return 0.22
         case .syncing: return 0.44
-        case .cresting: return 0.42
-        }
-    }
-}
-
-/// Animated wave Bitcoin emblem combining multi-harmonic ocean swell, subtle 3D wave roll,
-/// an alpha-masked foam-crest sheen sweep, and procedural Canvas wave currents/tide rings.
-/// Pure SwiftUI (no external dependencies or Metal Toolchain required), pauses its timeline
-/// completely when `.calm` settles, and automatically respects Reduce Motion.
-struct BreakerMarkView: View {
-    let size: CGFloat
-    var motion: BreakerMarkMotion = .calm
-    var showAura: Bool = false
-    var showTideRings: Bool = false
-    var showShadow: Bool = true
-
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.scenePhase) private var scenePhase
-
-    @State private var activeOrigin: Date = Date()
-    @State private var settleOrigin: Date?
-    @State private var settleFromMotion: BreakerMarkMotion = .calm
-    @State private var settlePhaseOffset: Double = 0
-    @State private var isSettling: Bool = false
-    @State private var settleTask: Task<Void, Never>?
-
-    private static let rampUpDuration: TimeInterval = 0.28
-    private static let settleDuration: TimeInterval = 0.50
-
-    private var shouldRunTimeline: Bool {
-        !reduceMotion && scenePhase == .active && (motion.isActive || isSettling)
-    }
-
-    var body: some View {
-        ZStack {
-            if shouldRunTimeline {
-                TimelineView(.animation) { context in
-                    emblemContent(sample: waveSample(at: context.date))
-                }
-            } else {
-                emblemContent(sample: .rest)
-            }
-        }
-        .frame(width: size, height: size)
-        .onAppear {
-            if motion.isActive {
-                activeOrigin = Date()
-                settleOrigin = nil
-                isSettling = false
-                settleFromMotion = motion
-            }
-        }
-        .onChange(of: motion) { _, newMotion in
-            settleTask?.cancel()
-            settleTask = nil
-            let now = Date()
-            if newMotion.isActive {
-                activeOrigin = now
-                settleOrigin = nil
-                isSettling = false
-                settleFromMotion = newMotion
-            } else if !reduceMotion {
-                let elapsed = max(0, now.timeIntervalSince(activeOrigin))
-                settlePhaseOffset = elapsed * settleFromMotion.speed
-                settleOrigin = now
-                isSettling = true
-                settleTask = Task { @MainActor in
-                    try? await Task.sleep(nanoseconds: UInt64((Self.settleDuration + 0.04) * 1_000_000_000))
-                    guard !Task.isCancelled else { return }
-                    if motion == .calm {
-                        isSettling = false
-                        settleOrigin = nil
-                    }
-                    settleTask = nil
-                }
-            } else {
-                isSettling = false
-                settleOrigin = nil
-            }
-        }
-        .onDisappear {
-            settleTask?.cancel()
-            settleTask = nil
-        }
-        .accessibilityHidden(true)
-    }
-
-    private struct WaveSample {
-        let phase: Double
-        let strength: Double
-        let sheen: Double
-        let energy: Double
-
-        static let rest = WaveSample(phase: 0, strength: 0, sheen: 0, energy: 0)
-    }
-
-    private func waveSample(at date: Date) -> WaveSample {
-        if motion.isActive {
-            let elapsed = max(0, date.timeIntervalSince(activeOrigin))
-            let ramp = min(1.0, elapsed / Self.rampUpDuration)
-            let easedRamp = 1.0 - pow(1.0 - ramp, 3.0)
-            return WaveSample(
-                phase: elapsed * motion.speed,
-                strength: motion.swellStrength * easedRamp,
-                sheen: motion.sheenIntensity * easedRamp,
-                energy: easedRamp
-            )
-        }
-
-        if isSettling, let settleOrigin {
-            let elapsed = max(0, date.timeIntervalSince(settleOrigin))
-            let progress = min(1.0, elapsed / Self.settleDuration)
-            let decay = pow(1.0 - progress, 2.2)
-            return WaveSample(
-                phase: settlePhaseOffset + elapsed * settleFromMotion.speed * 0.65,
-                strength: settleFromMotion.swellStrength * decay,
-                sheen: settleFromMotion.sheenIntensity * decay,
-                energy: decay
-            )
-        }
-
-        return .rest
-    }
-
-    @ViewBuilder
-    private func emblemContent(sample: WaveSample) -> some View {
-        ZStack {
-            if showAura {
-                auraLayer(sample: sample)
-            }
-
-            if showTideRings && (motion.isActive || isSettling) && !reduceMotion {
-                tideRingLayer(phase: sample.phase, energy: sample.energy)
-            }
-
-            markImage(sample: sample)
-        }
-    }
-
-    private func auraLayer(sample: WaveSample) -> some View {
-        let breath = reduceMotion ? 0.5 : (0.5 + 0.5 * sin(sample.phase * 1.2))
-        let glowScale = 1.0 + CGFloat(breath * 0.035 * max(sample.energy, motion.isActive ? 0.35 : 0))
-        let amberOpacity = 0.14 + 0.08 * breath * (motion.isActive ? 1.0 : 0.35)
-        let mistOpacity = 0.06 + 0.05 * (1.0 - breath) * (motion.isActive ? 1.0 : 0.35)
-
-        return ZStack {
-            Circle()
-                .fill(
-                    RadialGradient(
-                        colors: [
-                            WalletTheme.oceanMist.opacity(mistOpacity),
-                            Color.clear,
-                        ],
-                        center: .center,
-                        startRadius: size * 0.08,
-                        endRadius: size * 0.85
-                    )
-                )
-                .frame(width: size * 1.72, height: size * 1.72)
-                .offset(x: -size * 0.06, y: size * 0.05)
-
-            Circle()
-                .fill(
-                    RadialGradient(
-                        colors: [
-                            WalletTheme.bitcoinAmber.opacity(amberOpacity),
-                            WalletTheme.bitcoinAmberDeep.opacity(amberOpacity * 0.32),
-                            Color.clear,
-                        ],
-                        center: .center,
-                        startRadius: size * 0.10,
-                        endRadius: size * 0.88
-                    )
-                )
-                .frame(width: size * 1.78, height: size * 1.78)
-                .scaleEffect(glowScale)
-        }
-        .allowsHitTesting(false)
-    }
-
-    /// Single refined hairline crest ring expanding softly outward during active tide states.
-    private func tideRingLayer(phase: Double, energy: Double) -> some View {
-        Canvas(opaque: false, rendersAsynchronously: true) { context, canvasSize in
-            let center = CGPoint(x: canvasSize.width / 2, y: canvasSize.height / 2)
-            let baseRadius = size * 0.50
-
-            let progress = (phase * 0.36).truncatingRemainder(dividingBy: 1.0)
-            let eased = 1.0 - pow(1.0 - progress, 2.2)
-            let radius = baseRadius * (0.94 + CGFloat(eased) * 0.62)
-            let opacity = sin(progress * .pi) * (1.0 - progress * 0.35) * 0.34 * energy
-
-            guard opacity > 0.01 else { return }
-
-            let rect = CGRect(
-                x: center.x - radius,
-                y: center.y - radius,
-                width: radius * 2,
-                height: radius * 2
-            )
-            let ringPath = Path(ellipseIn: rect)
-            let gradient = Gradient(colors: [
-                WalletTheme.oceanMist.opacity(opacity),
-                WalletTheme.bitcoinAmber.opacity(opacity),
-            ])
-            context.stroke(
-                ringPath,
-                with: .linearGradient(
-                    gradient,
-                    startPoint: CGPoint(x: rect.minX, y: rect.midY),
-                    endPoint: CGPoint(x: rect.maxX, y: rect.midY)
-                ),
-                lineWidth: max(1.0, size * 0.022)
-            )
-        }
-        .frame(width: size * 1.85, height: size * 1.85)
-        .allowsHitTesting(false)
-    }
-
-    @ViewBuilder
-    private func markImage(sample: WaveSample) -> some View {
-        let base = Image("BreakerMark")
-            .resizable()
-            .scaledToFit()
-            .frame(width: size, height: size)
-
-        if !reduceMotion, sample.strength > 0.005 {
-            // Calm, sculptural swell paired with a clean molten-amber / foam-white sheen sweep.
-            let swell = sin(sample.phase * 1.55)
-            let yBob = CGFloat(swell * Double(size) * 0.015 * sample.strength)
-            let swellScale = 1.0 + CGFloat(sin(sample.phase * 1.55 + 0.45) * 0.014 * sample.strength)
-
-            let sweepCycle = (sample.phase * 0.42).truncatingRemainder(dividingBy: 1.0)
-            let sheenOffset = (-0.95 + sweepCycle * 2.0) * Double(size)
-
-            base
-                .overlay {
-                    if sample.sheen > 0.01 {
-                        Color.clear
-                            .overlay {
-                                LinearGradient(
-                                    colors: [
-                                        Color.clear,
-                                        WalletTheme.warmCrest.opacity(sample.sheen * 0.85),
-                                        Color.white.opacity(sample.sheen * 0.52),
-                                        Color.clear,
-                                    ],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                )
-                                .frame(width: size * 0.56, height: size * 1.55)
-                                .rotationEffect(.degrees(16))
-                                .offset(x: CGFloat(sheenOffset))
-                                .allowsHitTesting(false)
-                            }
-                            .mask(base)
-                            .blendMode(.plusLighter)
-                    }
-                }
-                .scaleEffect(swellScale)
-                .offset(y: yBob)
-                .shadow(
-                    color: showShadow ? WalletTheme.bitcoinAmber.opacity(0.16 + 0.12 * sample.energy) : .clear,
-                    radius: showShadow ? max(6, size * 0.22) : 0,
-                    y: showShadow ? max(2, size * 0.07) : 0
-                )
-        } else {
-            base
-                .opacity(reduceMotion && motion == .syncing ? 0.85 : 1.0)
-                .shadow(
-                    color: showShadow ? WalletTheme.bitcoinAmber.opacity(0.16) : .clear,
-                    radius: showShadow ? max(6, size * 0.22) : 0,
-                    y: showShadow ? max(2, size * 0.07) : 0
-                )
         }
     }
 }
@@ -1144,7 +851,6 @@ struct BreakerWordmarkView: View {
         case .calm: return 0
         case .ambient: return 0.72    // ~3.7s cycle (lock screen & onboarding)
         case .syncing: return 0.96    // ~2.8s cycle (calm, readable nav-bar sync)
-        case .cresting: return 1.05   // ~2.5s cycle (cold launch)
         }
     }
 
@@ -1153,7 +859,6 @@ struct BreakerWordmarkView: View {
         case .calm: return 0
         case .ambient: return 0.45
         case .syncing: return 0.68
-        case .cresting: return 0.85
         }
     }
 

@@ -28,9 +28,6 @@ struct SendSuccessView: View {
     @State private var displayUnit: BitcoinAmount.Unit
     @State private var splashSettled = false
     @State private var headerMarkFrame: CGRect = .zero
-    @State private var showFullTxid = false
-    @State private var copiedTxidInline = false
-    @State private var copyFeedbackTask: Task<Void, Never>?
     @State private var isSaveAddressSheetPresented = false
 
     private static let stageCoordinateSpaceName = "SendSuccessStage"
@@ -98,11 +95,6 @@ struct SendSuccessView: View {
         #endif
     }
 
-    private var abbreviatedTxid: String {
-        guard txid.count > 14 else { return txid }
-        return "\(txid.prefix(6))\u{2026}\(txid.suffix(6))"
-    }
-
     var body: some View {
         ZStack {
             ScrollView {
@@ -122,7 +114,7 @@ struct SendSuccessView: View {
                             .background {
                                 GeometryReader { markGeo in
                                     Color.clear.preference(
-                                        key: SentHeaderMarkFramePreferenceKey.self,
+                                        key: TransactionSplashHeaderMarkFramePreferenceKey.self,
                                         value: markGeo.frame(in: .named(Self.stageCoordinateSpaceName))
                                     )
                                 }
@@ -159,6 +151,7 @@ struct SendSuccessView: View {
                                         value: displayUnit
                                     )
                             }
+                            .frame(minHeight: 44)
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
@@ -248,89 +241,10 @@ struct SendSuccessView: View {
 
                         WalletReceiptDivider(leadingInset: 16)
 
-                        // Transaction ID row with 1-tap inline copy + expandable full TXID
-                        VStack(spacing: 0) {
-                            HStack(alignment: .center, spacing: 8) {
-                                Button {
-                                    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
-                                        showFullTxid.toggle()
-                                    }
-                                } label: {
-                                    HStack(spacing: 8) {
-                                        Text("Transaction ID")
-                                            .font(.subheadline)
-                                            .foregroundStyle(.secondary)
-                                            .fixedSize(horizontal: !dynamicTypeSize.isAccessibilitySize, vertical: false)
-
-                                        Spacer(minLength: 6)
-
-                                        Text(abbreviatedTxid)
-                                            .font(.footnote.monospaced().weight(.medium))
-                                            .foregroundStyle(.primary)
-                                            .lineLimit(1)
-                                            .minimumScaleFactor(0.8)
-
-                                        Image(systemName: "chevron.right")
-                                            .font(.caption.weight(.semibold))
-                                            .foregroundStyle(.secondary)
-                                            .rotationEffect(.degrees(showFullTxid ? 90 : 0))
-                                            .accessibilityHidden(true)
-                                    }
-                                    .frame(minHeight: 44)
-                                    .contentShape(Rectangle())
-                                }
-                                .buttonStyle(.plain)
-                                .accessibilityLabel(
-                                    WalletAccessibility.spelledOutIdentifier(
-                                        prefix: "Transaction ID",
-                                        identifier: txid
-                                    )
-                                )
-                                .accessibilityValue(showFullTxid ? "Expanded" : "Collapsed")
-                                .accessibilityHint(showFullTxid ? "Collapses full transaction ID" : "Expands full transaction ID")
-
-                                if copiedTxidInline {
-                                    WalletStatusBadge("Copied", tone: .emerald, size: .compact, systemImage: "checkmark")
-                                } else {
-                                    WalletIconCircleButton(
-                                        systemImage: "doc.on.doc",
-                                        accessibilityLabel: "Copy transaction ID"
-                                    ) {
-                                        copyTxidInline()
-                                    }
-                                }
-                            }
-                            .animation(reduceMotion ? nil : .easeOut(duration: 0.16), value: copiedTxidInline)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 11)
-
-                            if showFullTxid {
-                                WalletReceiptDivider(leadingInset: 16)
-
-                                Text(txid)
-                                    .font(.footnote.monospaced().weight(.medium))
-                                    .lineSpacing(4)
-                                    .textSelection(.enabled)
-                                    .fixedSize(horizontal: false, vertical: true)
-                                    .accessibilityLabel(
-                                        WalletAccessibility.spelledOutIdentifier(
-                                            prefix: "Transaction ID",
-                                            identifier: txid
-                                        )
-                                    )
-                                    .padding(12)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .background(WalletTheme.recessedBackground)
-                                    .clipShape(RoundedRectangle(cornerRadius: WalletTheme.insetCornerRadius, style: .continuous))
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: WalletTheme.insetCornerRadius, style: .continuous)
-                                            .strokeBorder(WalletTheme.cardBorder, lineWidth: 1)
-                                    )
-                                    .padding(.horizontal, 16)
-                                    .padding(.vertical, 12)
-                                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
-                            }
-                        }
+                        WalletExpandableTxidReceiptRow(
+                            txid: txid,
+                            verticalPadding: 11
+                        )
                     }
                 }
 
@@ -377,7 +291,7 @@ struct SendSuccessView: View {
             }
         }
         .coordinateSpace(name: Self.stageCoordinateSpaceName)
-        .onPreferenceChange(SentHeaderMarkFramePreferenceKey.self) { frame in
+        .onPreferenceChange(TransactionSplashHeaderMarkFramePreferenceKey.self) { frame in
             if frame.width > 1 && frame.height > 1 {
                 headerMarkFrame = frame
             }
@@ -397,9 +311,6 @@ struct SendSuccessView: View {
             if newValue {
                 splashSettled = true
             }
-        }
-        .onDisappear {
-            copyFeedbackTask?.cancel()
         }
         .sheet(isPresented: $isSaveAddressSheetPresented) {
             SavedAddressEditorSheet(
@@ -443,31 +354,5 @@ struct SendSuccessView: View {
             .lineLimit(1)
             .minimumScaleFactor(0.75)
             .buttonStyle(WalletSecondaryButtonStyle(height: 46, fullWidth: true))
-    }
-
-    private func copyTxidInline() {
-        ClipboardManager.shared.copy(txid, isSensitive: false)
-        #if os(iOS)
-        UIImpactFeedbackGenerator(style: .light).impactOccurred()
-        #endif
-        copiedTxidInline = true
-        WalletAccessibility.announce("Copied transaction ID")
-        copyFeedbackTask?.cancel()
-        copyFeedbackTask = Task {
-            try? await Task.sleep(nanoseconds: 3_000_000_000)
-            guard !Task.isCancelled else { return }
-            copiedTxidInline = false
-        }
-    }
-}
-
-private struct SentHeaderMarkFramePreferenceKey: PreferenceKey {
-    static let defaultValue: CGRect = .zero
-
-    static func reduce(value: inout CGRect, nextValue: () -> CGRect) {
-        let next = nextValue()
-        if next.width > 0 && next.height > 0 {
-            value = next
-        }
     }
 }

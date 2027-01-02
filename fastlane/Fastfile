@@ -254,7 +254,7 @@ platform :ios do
       framer_src = File.join(repo_root, "scripts", "frame-screenshots.swift")
       framer_bin = File.join(tmp_dir, "frame-screenshots")
       sh("swiftc -O #{Shellwords.escape(framer_src)} -o #{Shellwords.escape(framer_bin)}")
-      mark_path = File.join(repo_root, "App", "Assets.xcassets", "BreakerMark.imageset", "BreakerMark.png")
+      mark_path = File.join(repo_root, "AppStore", "BreakerMark.png")
 
       targets = [
         {

@@ -1427,14 +1427,6 @@ enum WalletAccessibility {
         return Text(result)
     }
 
-    /// Builds a VoiceOver `Text` backed by an `AttributedString` that spells out a standalone
-    /// identifier character-by-character.
-    static func spelledOut(_ identifier: String) -> Text {
-        var spellOut = AttributeContainer()
-        spellOut[AttributeScopes.AccessibilityAttributes.SpellOutAttribute.self] = true
-        return Text(AttributedString(identifier, attributes: spellOut))
-    }
-
     /// Posts a polite VoiceOver announcement on iOS.
     @MainActor
     static func announce(_ message: String) {
