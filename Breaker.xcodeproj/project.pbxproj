@@ -1,0 +1,929 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04367C1652B8BDE5887F3F17 /* WalletCore in Frameworks */ = {isa = PBXBuildFile; productRef = B82BD871E89FBE2E7BAA5624 /* WalletCore */; };
+		0FDC325B5DD366974B775A4F /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11A2C084F10C6BD11B4B690C /* HomeView.swift */; };
+		19D6DA045371B4E0948A021F /* ImportSeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D5C1F781EBCF77945536180 /* ImportSeedView.swift */; };
+		1F8B7EF0C319062895582A16 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDA5EA102D1701EFAAC3E9FC /* SettingsView.swift */; };
+		323846A402397D5FA6567A40 /* NetworkBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87D0F4EAD98A9CDAE8F48B84 /* NetworkBanner.swift */; };
+		37416C943F4B4CECFFDE7D60 /* ReceiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A43E0FF470D480BB47F054D /* ReceiveView.swift */; };
+		38F7C83FE87A0D485C070C85 /* ClipboardManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E827E9CD1E55CE3943D8D234 /* ClipboardManager.swift */; };
+		452FCD65A3B9C3573AB6421F /* WalletStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0983DD875850B00067BEE724 /* WalletStore.swift */; };
+		4B1D32900000000000000001 /* WalletMetadataStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1D32900000000000000002 /* WalletMetadataStore.swift */; };
+		4B1D32900000000000000003 /* BIP329Document.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1D32900000000000000004 /* BIP329Document.swift */; };
+		4B1D32900000000000000005 /* InlineNoteEditorCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1D32900000000000000006 /* InlineNoteEditorCard.swift */; };
+		47B7E66D6751D06ECC74EEFF /* BDKWalletEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EF2BA96B68CAE50D20D46DD /* BDKWalletEngine.swift */; };
+		591BCF2350C051A544FCE7AC /* CreateSeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FD4760B54DDE3400FD64E1D /* CreateSeedView.swift */; };
+		5EC0A11E2F1B4C7E9A3D6B21 /* SecurityViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC0A11D2F1B4C7E9A3D6B21 /* SecurityViews.swift */; };
+		618FC072B35B7086B377175F /* SendReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D54F208F0194870AC84EA3A3 /* SendReviewView.swift */; };
+		6DBEBF88E47141CEA85703B2 /* MainWalletView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17882518A374A6F615CFE894 /* MainWalletView.swift */; };
+		6E8A10E98034D80D5CAE6785 /* KeychainSecretStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 220BEDD14EB222855F491FB4 /* KeychainSecretStore.swift */; };
+		6ED51CABD98A21FB52102C44 /* AppLockManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECA6C3EDAACFDBCFAA1BCCBD /* AppLockManager.swift */; };
+		73A396CF6576CFB11FEFDF1C /* QRScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5874DBFC2ECC017CD7AF345B /* QRScannerView.swift */; };
+		7870D8CC6F3376E633A468D0 /* SendView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F43C02484F6EC92BCB914A20 /* SendView.swift */; };
+		80B051468BB6868C9F7D3E6A /* SendSuccessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEC38777D7FAA33A6B22D641 /* SendSuccessView.swift */; };
+		834ABB219C97AC6C5F2B7FBB /* TorTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1460103F64D7E1EFE7433F4 /* TorTransport.swift */; };
+		A1C10D01E11C10D01E11C103 /* WatchOnlyKeysView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C104 /* WatchOnlyKeysView.swift */; };
+		A1C10D01E11C10D01E11C107 /* ImportWIFView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C108 /* ImportWIFView.swift */; };
+		A1C10D01E11C10D01E11C111 /* BreakerMarkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C112 /* BreakerMarkView.swift */; };
+		A1C10D01E11C10D01E11C169 /* SentSplashAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C16A /* SentSplashAnimationView.swift */; };
+		A1C10D01E11C10D01E11C16E /* TransactionCelebrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C16F /* TransactionCelebrationView.swift */; };
+		A1C10D01E11C10D01E11C121 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C122 /* PrivacyInfo.xcprivacy */; };
+		A1C10D01E11C10D01E11C16B /* SentSplashAnimation.mov in Resources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C16C /* SentSplashAnimation.mov */; };
+		A1C10D01E11C10D01E11C170 /* ReceivedSplashAnimation.mov in Resources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C171 /* ReceivedSplashAnimation.mov */; };
+		A1C10D01E11C10D01E11C172 /* ConfirmedSplashAnimation.mov in Resources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C173 /* ConfirmedSplashAnimation.mov */; };
+		A1C10D01E11C10D01E11C131 /* WalletInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C132 /* WalletInfoView.swift */; };
+		A1C10D01E11C10D01E11C133 /* WalletAddressesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C134 /* WalletAddressesView.swift */; };
+		A1C10D01E11C10D01E11C174 /* ConsolidateCoinsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C175 /* ConsolidateCoinsSheet.swift */; };
+		A1C10D01E11C10D01E11C135 /* WalletSwitcherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C136 /* WalletSwitcherView.swift */; };
+		A1C10D01E11C10D01E11C141 /* WalletComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C142 /* WalletComponents.swift */; };
+		A1C10D01E11C10D01E11C143 /* ImportWatchOnlyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C144 /* ImportWatchOnlyView.swift */; };
+		A1C10D01E11C10D01E11C145 /* BitcoinPriceChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C146 /* BitcoinPriceChartView.swift */; };
+		A1C10D01E11C10D01E11C147 /* IncomingTransactionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C148 /* IncomingTransactionsView.swift */; };
+		A1C10D01E11C10D01E11C161 /* CoinSelectionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C162 /* CoinSelectionSheet.swift */; };
+		A1C10D01E11C10D01E11C165 /* SendDraftStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C166 /* SendDraftStore.swift */; };
+		A1C10D01E11C10D01E11C163 /* SavedAddressesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C164 /* SavedAddressesView.swift */; };
+		A1C10D01E11C10D01E11C167 /* TorExplorerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C168 /* TorExplorerView.swift */; };
+		AA3A0B70F729D212B3166BB5 /* BreakerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8D59EF68566FD4101461FE /* BreakerApp.swift */; };
+		AA7B51D45032A440737DFCBC /* ConfirmAddressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 626A502FA840D7CFC7C81E9E /* ConfirmAddressView.swift */; };
+		AB7D03C792B2DCF9D8DDE0A5 /* OnboardingFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B2A9740B903C9C16922BB09 /* OnboardingFlowView.swift */; };
+		A1C10D01E11C10D01E11C203 /* CTorNoLzma in Frameworks */ = {isa = PBXBuildFile; productRef = A1C10D01E11C10D01E11C202 /* CTorNoLzma */; };
+		BDEFEB0CE2C54AC9624CA7D7 /* BitcoinDevKit in Frameworks */ = {isa = PBXBuildFile; productRef = B842B7A8A44C11C649BC731D /* BitcoinDevKit */; };
+		DB61FE418E4C3CDFDDC0DBEC /* QRCodeGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ABE04DD9D52EB9A4F95B258 /* QRCodeGenerator.swift */; };
+		E511010DCD5696A7AFD1B1D2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2763DAFD47DCB25377903431 /* Assets.xcassets */; };
+		FB33567C015E1F901B37EB8E /* LockOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B06D53403821D367AE7356D7 /* LockOverlayView.swift */; };
+		FBF89CFCD97E34CFCEBA9D53 /* TransactionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F39C1F145835EBE74681B381 /* TransactionDetailView.swift */; };
+		A1C10D01E11C10D01E11C211 /* TransactionAccelerationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C10D01E11C10D01E11C210 /* TransactionAccelerationSheet.swift */; };
+		7A1100010000000000000001 /* InstallSentinel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1100020000000000000001 /* InstallSentinel.swift */; };
+		7A1100010000000000000002 /* KeychainTravelLockStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1100020000000000000002 /* KeychainTravelLockStore.swift */; };
+		7A1100010000000000000003 /* TravelLockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1100020000000000000003 /* TravelLockView.swift */; };
+		B7E400010000000000000001 /* BreakerWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E400020000000000000001 /* BreakerWidgetsBundle.swift */; };
+		B7E400010000000000000002 /* BitcoinPriceWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E400020000000000000002 /* BitcoinPriceWidget.swift */; };
+		B7E400010000000000000003 /* BitcoinPriceWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E400020000000000000003 /* BitcoinPriceWidgetView.swift */; };
+		B7E400010000000000000004 /* WidgetPriceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E400020000000000000004 /* WidgetPriceStore.swift */; };
+		B7E400010000000000000005 /* BitcoinPriceWidgetIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E400020000000000000005 /* BitcoinPriceWidgetIntents.swift */; };
+		B7E400010000000000000006 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B7E400020000000000000009 /* PrivacyInfo.xcprivacy */; };
+		B7E400010000000000000007 /* WalletPriceCore in Frameworks */ = {isa = PBXBuildFile; productRef = B7E400080000000000000001 /* WalletPriceCore */; };
+		B7E400010000000000000008 /* BreakerWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B7E40002000000000000000A /* BreakerWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B7E400030000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3A360B1527A13AB393EF21EA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B7E400050000000000000001;
+			remoteInfo = BreakerWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B7E400040000000000000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B7E400010000000000000008 /* BreakerWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0983DD875850B00067BEE724 /* WalletStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletStore.swift; sourceTree = "<group>"; };
+		4B1D32900000000000000002 /* WalletMetadataStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletMetadataStore.swift; sourceTree = "<group>"; };
+		4B1D32900000000000000004 /* BIP329Document.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BIP329Document.swift; sourceTree = "<group>"; };
+		4B1D32900000000000000006 /* InlineNoteEditorCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InlineNoteEditorCard.swift; sourceTree = "<group>"; };
+		0A82F79D57C97E4119007012 /* Breaker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Breaker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		11A2C084F10C6BD11B4B690C /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		17882518A374A6F615CFE894 /* MainWalletView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWalletView.swift; sourceTree = "<group>"; };
+		1A43E0FF470D480BB47F054D /* ReceiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiveView.swift; sourceTree = "<group>"; };
+		220BEDD14EB222855F491FB4 /* KeychainSecretStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainSecretStore.swift; sourceTree = "<group>"; };
+		2763DAFD47DCB25377903431 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		2B2A9740B903C9C16922BB09 /* OnboardingFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlowView.swift; sourceTree = "<group>"; };
+		5874DBFC2ECC017CD7AF345B /* QRScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScannerView.swift; sourceTree = "<group>"; };
+		5EC0A11D2F1B4C7E9A3D6B21 /* SecurityViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityViews.swift; sourceTree = "<group>"; };
+		626A502FA840D7CFC7C81E9E /* ConfirmAddressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmAddressView.swift; sourceTree = "<group>"; };
+		7ABE04DD9D52EB9A4F95B258 /* QRCodeGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCodeGenerator.swift; sourceTree = "<group>"; };
+		87D0F4EAD98A9CDAE8F48B84 /* NetworkBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkBanner.swift; sourceTree = "<group>"; };
+		9D5C1F781EBCF77945536180 /* ImportSeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportSeedView.swift; sourceTree = "<group>"; };
+		9EF2BA96B68CAE50D20D46DD /* BDKWalletEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BDKWalletEngine.swift; sourceTree = "<group>"; };
+		9FD4760B54DDE3400FD64E1D /* CreateSeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateSeedView.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C104 /* WatchOnlyKeysView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchOnlyKeysView.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C108 /* ImportWIFView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportWIFView.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C10F /* Breaker.iOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Breaker.iOS.entitlements; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C112 /* BreakerMarkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreakerMarkView.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C16A /* SentSplashAnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SentSplashAnimationView.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C16F /* TransactionCelebrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionCelebrationView.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C122 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C16C /* SentSplashAnimation.mov */ = {isa = PBXFileReference; lastKnownFileType = video.quicktime; path = SentSplashAnimation.mov; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C171 /* ReceivedSplashAnimation.mov */ = {isa = PBXFileReference; lastKnownFileType = video.quicktime; path = ReceivedSplashAnimation.mov; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C173 /* ConfirmedSplashAnimation.mov */ = {isa = PBXFileReference; lastKnownFileType = video.quicktime; path = ConfirmedSplashAnimation.mov; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C132 /* WalletInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletInfoView.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C134 /* WalletAddressesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletAddressesView.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C175 /* ConsolidateCoinsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsolidateCoinsSheet.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C136 /* WalletSwitcherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletSwitcherView.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C142 /* WalletComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletComponents.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C144 /* ImportWatchOnlyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportWatchOnlyView.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C146 /* BitcoinPriceChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BitcoinPriceChartView.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C148 /* IncomingTransactionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IncomingTransactionsView.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C162 /* CoinSelectionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinSelectionSheet.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C166 /* SendDraftStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendDraftStore.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C164 /* SavedAddressesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedAddressesView.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C168 /* TorExplorerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TorExplorerView.swift; sourceTree = "<group>"; };
+		B06D53403821D367AE7356D7 /* LockOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockOverlayView.swift; sourceTree = "<group>"; };
+		B395C6EB70E3D3CEC1F1019F /* Breaker.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Breaker.entitlements; sourceTree = "<group>"; };
+		CDA5EA102D1701EFAAC3E9FC /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		D0241F32FFACFD0EAE4AC011 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C150 /* Info-iOS.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-iOS.plist"; sourceTree = "<group>"; };
+		D54F208F0194870AC84EA3A3 /* SendReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendReviewView.swift; sourceTree = "<group>"; };
+		DB8D59EF68566FD4101461FE /* BreakerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreakerApp.swift; sourceTree = "<group>"; };
+		DEC38777D7FAA33A6B22D641 /* SendSuccessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendSuccessView.swift; sourceTree = "<group>"; };
+		E05562F8A33BEF4C1DD82232 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		E1460103F64D7E1EFE7433F4 /* TorTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TorTransport.swift; sourceTree = "<group>"; };
+		E827E9CD1E55CE3943D8D234 /* ClipboardManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardManager.swift; sourceTree = "<group>"; };
+		ECA6C3EDAACFDBCFAA1BCCBD /* AppLockManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLockManager.swift; sourceTree = "<group>"; };
+		F39C1F145835EBE74681B381 /* TransactionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionDetailView.swift; sourceTree = "<group>"; };
+		A1C10D01E11C10D01E11C210 /* TransactionAccelerationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionAccelerationSheet.swift; sourceTree = "<group>"; };
+		7A1100020000000000000001 /* InstallSentinel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstallSentinel.swift; sourceTree = "<group>"; };
+		7A1100020000000000000002 /* KeychainTravelLockStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainTravelLockStore.swift; sourceTree = "<group>"; };
+		7A1100020000000000000003 /* TravelLockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelLockView.swift; sourceTree = "<group>"; };
+		F43C02484F6EC92BCB914A20 /* SendView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendView.swift; sourceTree = "<group>"; };
+		B7E400020000000000000001 /* BreakerWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreakerWidgetsBundle.swift; sourceTree = "<group>"; };
+		B7E400020000000000000002 /* BitcoinPriceWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BitcoinPriceWidget.swift; sourceTree = "<group>"; };
+		B7E400020000000000000003 /* BitcoinPriceWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BitcoinPriceWidgetView.swift; sourceTree = "<group>"; };
+		B7E400020000000000000004 /* WidgetPriceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetPriceStore.swift; sourceTree = "<group>"; };
+		B7E400020000000000000005 /* BitcoinPriceWidgetIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BitcoinPriceWidgetIntents.swift; sourceTree = "<group>"; };
+		B7E400020000000000000006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B7E400020000000000000007 /* BreakerWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BreakerWidgets.entitlements; sourceTree = "<group>"; };
+		B7E400020000000000000008 /* BreakerWidgets.iOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BreakerWidgets.iOS.entitlements; sourceTree = "<group>"; };
+		B7E400020000000000000009 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B7E40002000000000000000A /* BreakerWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BreakerWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1E7820DE5C837679BAAABAF0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BDEFEB0CE2C54AC9624CA7D7 /* BitcoinDevKit in Frameworks */,
+				A1C10D01E11C10D01E11C203 /* CTorNoLzma in Frameworks */,
+				04367C1652B8BDE5887F3F17 /* WalletCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7E400060000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B7E400010000000000000007 /* WalletPriceCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		032F203C6026EA7C26DD7423 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				7ABE04DD9D52EB9A4F95B258 /* QRCodeGenerator.swift */,
+				4B1D32900000000000000004 /* BIP329Document.swift */,
+				5874DBFC2ECC017CD7AF345B /* QRScannerView.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		135AD36237676DC65D570849 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				E1460103F64D7E1EFE7433F4 /* TorTransport.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		1F5128C73BB9390A7234ED7A = {
+			isa = PBXGroup;
+			children = (
+				29B916DCFFFBAA31E3613310 /* App */,
+				B7E400070000000000000001 /* Widgets */,
+				E05562F8A33BEF4C1DD82232 /* README.md */,
+				99BBC4E0E4204CB8BAC790A1 /* Frameworks */,
+				3E5119C1BB9768CE23BC715F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		29B916DCFFFBAA31E3613310 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				693705C60D350C3EB5C2379F /* Engine */,
+				135AD36237676DC65D570849 /* Network */,
+				6C0ECAB558F095C76233B863 /* Security */,
+				032F203C6026EA7C26DD7423 /* Utilities */,
+				594E71948DB5D641817B2C8B /* Views */,
+				A1C10D01E11C10D01E11C16D /* Resources */,
+				2763DAFD47DCB25377903431 /* Assets.xcassets */,
+				D0241F32FFACFD0EAE4AC011 /* Info.plist */,
+				A1C10D01E11C10D01E11C150 /* Info-iOS.plist */,
+				A1C10D01E11C10D01E11C122 /* PrivacyInfo.xcprivacy */,
+				B395C6EB70E3D3CEC1F1019F /* Breaker.entitlements */,
+				A1C10D01E11C10D01E11C10F /* Breaker.iOS.entitlements */,
+				DB8D59EF68566FD4101461FE /* BreakerApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A1C10D01E11C10D01E11C16D /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A1C10D01E11C10D01E11C16C /* SentSplashAnimation.mov */,
+				A1C10D01E11C10D01E11C171 /* ReceivedSplashAnimation.mov */,
+				A1C10D01E11C10D01E11C173 /* ConfirmedSplashAnimation.mov */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		2CF91306D4A9B1189F081065 /* Receive */ = {
+			isa = PBXGroup;
+			children = (
+				1A43E0FF470D480BB47F054D /* ReceiveView.swift */,
+			);
+			path = Receive;
+			sourceTree = "<group>";
+		};
+		3E5119C1BB9768CE23BC715F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0A82F79D57C97E4119007012 /* Breaker.app */,
+				B7E40002000000000000000A /* BreakerWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		488EF9CEF97FCDB2FC6AE28C /* Send */ = {
+			isa = PBXGroup;
+			children = (
+				A1C10D01E11C10D01E11C162 /* CoinSelectionSheet.swift */,
+				A1C10D01E11C10D01E11C166 /* SendDraftStore.swift */,
+				D54F208F0194870AC84EA3A3 /* SendReviewView.swift */,
+				DEC38777D7FAA33A6B22D641 /* SendSuccessView.swift */,
+				F43C02484F6EC92BCB914A20 /* SendView.swift */,
+			);
+			path = Send;
+			sourceTree = "<group>";
+		};
+		594E71948DB5D641817B2C8B /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BFCB2AE219995618277C99B8 /* Components */,
+				D526C9CC906D0DCF551C0557 /* Main */,
+				61AD234B30546F047D244FC8 /* Onboarding */,
+				2CF91306D4A9B1189F081065 /* Receive */,
+				488EF9CEF97FCDB2FC6AE28C /* Send */,
+				AF1E92E3A729E0977B7FAB28 /* Settings */,
+				A1C10D01E11C10D01E11C130 /* Wallet */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		61AD234B30546F047D244FC8 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				626A502FA840D7CFC7C81E9E /* ConfirmAddressView.swift */,
+				9FD4760B54DDE3400FD64E1D /* CreateSeedView.swift */,
+				9D5C1F781EBCF77945536180 /* ImportSeedView.swift */,
+				A1C10D01E11C10D01E11C108 /* ImportWIFView.swift */,
+				A1C10D01E11C10D01E11C144 /* ImportWatchOnlyView.swift */,
+				2B2A9740B903C9C16922BB09 /* OnboardingFlowView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		693705C60D350C3EB5C2379F /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				9EF2BA96B68CAE50D20D46DD /* BDKWalletEngine.swift */,
+				0983DD875850B00067BEE724 /* WalletStore.swift */,
+				4B1D32900000000000000002 /* WalletMetadataStore.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		6C0ECAB558F095C76233B863 /* Security */ = {
+			isa = PBXGroup;
+			children = (
+				ECA6C3EDAACFDBCFAA1BCCBD /* AppLockManager.swift */,
+				E827E9CD1E55CE3943D8D234 /* ClipboardManager.swift */,
+				7A1100020000000000000001 /* InstallSentinel.swift */,
+				220BEDD14EB222855F491FB4 /* KeychainSecretStore.swift */,
+				7A1100020000000000000002 /* KeychainTravelLockStore.swift */,
+			);
+			path = Security;
+			sourceTree = "<group>";
+		};
+		99BBC4E0E4204CB8BAC790A1 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A1C10D01E11C10D01E11C130 /* Wallet */ = {
+			isa = PBXGroup;
+			children = (
+				A1C10D01E11C10D01E11C132 /* WalletInfoView.swift */,
+				A1C10D01E11C10D01E11C134 /* WalletAddressesView.swift */,
+				A1C10D01E11C10D01E11C175 /* ConsolidateCoinsSheet.swift */,
+				A1C10D01E11C10D01E11C136 /* WalletSwitcherView.swift */,
+			);
+			path = Wallet;
+			sourceTree = "<group>";
+		};
+		AF1E92E3A729E0977B7FAB28 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				A1C10D01E11C10D01E11C164 /* SavedAddressesView.swift */,
+				CDA5EA102D1701EFAAC3E9FC /* SettingsView.swift */,
+				7A1100020000000000000003 /* TravelLockView.swift */,
+				A1C10D01E11C10D01E11C104 /* WatchOnlyKeysView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		BFCB2AE219995618277C99B8 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				A1C10D01E11C10D01E11C146 /* BitcoinPriceChartView.swift */,
+				A1C10D01E11C10D01E11C112 /* BreakerMarkView.swift */,
+				A1C10D01E11C10D01E11C16A /* SentSplashAnimationView.swift */,
+				A1C10D01E11C10D01E11C16F /* TransactionCelebrationView.swift */,
+				B06D53403821D367AE7356D7 /* LockOverlayView.swift */,
+				87D0F4EAD98A9CDAE8F48B84 /* NetworkBanner.swift */,
+				5EC0A11D2F1B4C7E9A3D6B21 /* SecurityViews.swift */,
+				A1C10D01E11C10D01E11C168 /* TorExplorerView.swift */,
+				A1C10D01E11C10D01E11C142 /* WalletComponents.swift */,
+				4B1D32900000000000000006 /* InlineNoteEditorCard.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		B7E400070000000000000001 /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				B7E400020000000000000001 /* BreakerWidgetsBundle.swift */,
+				B7E400020000000000000002 /* BitcoinPriceWidget.swift */,
+				B7E400020000000000000003 /* BitcoinPriceWidgetView.swift */,
+				B7E400020000000000000004 /* WidgetPriceStore.swift */,
+				B7E400020000000000000005 /* BitcoinPriceWidgetIntents.swift */,
+				B7E400020000000000000006 /* Info.plist */,
+				B7E400020000000000000007 /* BreakerWidgets.entitlements */,
+				B7E400020000000000000008 /* BreakerWidgets.iOS.entitlements */,
+				B7E400020000000000000009 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		D526C9CC906D0DCF551C0557 /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				11A2C084F10C6BD11B4B690C /* HomeView.swift */,
+				A1C10D01E11C10D01E11C148 /* IncomingTransactionsView.swift */,
+				17882518A374A6F615CFE894 /* MainWalletView.swift */,
+				F39C1F145835EBE74681B381 /* TransactionDetailView.swift */,
+				A1C10D01E11C10D01E11C210 /* TransactionAccelerationSheet.swift */,
+			);
+			path = Main;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B7E400050000000000000001 /* BreakerWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B7E400090000000000000001 /* Build configuration list for PBXNativeTarget "BreakerWidgets" */;
+			buildPhases = (
+				B7E400060000000000000001 /* Sources */,
+				B7E400060000000000000002 /* Frameworks */,
+				B7E400060000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BreakerWidgets;
+			packageProductDependencies = (
+				B7E400080000000000000001 /* WalletPriceCore */,
+			);
+			productName = BreakerWidgets;
+			productReference = B7E40002000000000000000A /* BreakerWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		D4EE1BA0DDDBB123667D3A07 /* Breaker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 842594FB8EDBE2391D146132 /* Build configuration list for PBXNativeTarget "Breaker" */;
+			buildPhases = (
+				18A13225A35773D8493C8FA1 /* Sources */,
+				1E7820DE5C837679BAAABAF0 /* Frameworks */,
+				33EAC2A068CBCED52E9A7F25 /* Resources */,
+				B7E400040000000000000001 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B7E4000A0000000000000001 /* PBXTargetDependency */,
+			);
+			name = Breaker;
+			packageProductDependencies = (
+				B842B7A8A44C11C649BC731D /* BitcoinDevKit */,
+				A1C10D01E11C10D01E11C202 /* CTorNoLzma */,
+				B82BD871E89FBE2E7BAA5624 /* WalletCore */,
+			);
+			productName = Breaker;
+			productReference = 0A82F79D57C97E4119007012 /* Breaker.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3A360B1527A13AB393EF21EA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 2730;
+				TargetAttributes = {
+					B7E400050000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					D4EE1BA0DDDBB123667D3A07 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = AD7F25183C4F3492C77CCD08 /* Build configuration list for PBXProject "Breaker" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 1F5128C73BB9390A7234ED7A;
+			packageReferences = (
+				6E4F276C3CF8D935B32B340C /* XCLocalSwiftPackageReference "Packages/BitcoinDevKitSlim" */,
+				A1C10D01E11C10D01E11C201 /* XCLocalSwiftPackageReference "Packages/TorSlim" */,
+				92D714C745B185FB917768A0 /* XCLocalSwiftPackageReference "Packages/WalletCore" */,
+			);
+			productRefGroup = 3E5119C1BB9768CE23BC715F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D4EE1BA0DDDBB123667D3A07 /* Breaker */,
+				B7E400050000000000000001 /* BreakerWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		33EAC2A068CBCED52E9A7F25 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E511010DCD5696A7AFD1B1D2 /* Assets.xcassets in Resources */,
+				A1C10D01E11C10D01E11C121 /* PrivacyInfo.xcprivacy in Resources */,
+				A1C10D01E11C10D01E11C16B /* SentSplashAnimation.mov in Resources */,
+				A1C10D01E11C10D01E11C170 /* ReceivedSplashAnimation.mov in Resources */,
+				A1C10D01E11C10D01E11C172 /* ConfirmedSplashAnimation.mov in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7E400060000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B7E400010000000000000006 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		18A13225A35773D8493C8FA1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				47B7E66D6751D06ECC74EEFF /* BDKWalletEngine.swift in Sources */,
+				452FCD65A3B9C3573AB6421F /* WalletStore.swift in Sources */,
+				4B1D32900000000000000001 /* WalletMetadataStore.swift in Sources */,
+				4B1D32900000000000000003 /* BIP329Document.swift in Sources */,
+				4B1D32900000000000000005 /* InlineNoteEditorCard.swift in Sources */,
+				834ABB219C97AC6C5F2B7FBB /* TorTransport.swift in Sources */,
+				6ED51CABD98A21FB52102C44 /* AppLockManager.swift in Sources */,
+				38F7C83FE87A0D485C070C85 /* ClipboardManager.swift in Sources */,
+				6E8A10E98034D80D5CAE6785 /* KeychainSecretStore.swift in Sources */,
+				7A1100010000000000000001 /* InstallSentinel.swift in Sources */,
+				7A1100010000000000000002 /* KeychainTravelLockStore.swift in Sources */,
+				AA3A0B70F729D212B3166BB5 /* BreakerApp.swift in Sources */,
+				DB61FE418E4C3CDFDDC0DBEC /* QRCodeGenerator.swift in Sources */,
+				73A396CF6576CFB11FEFDF1C /* QRScannerView.swift in Sources */,
+				FB33567C015E1F901B37EB8E /* LockOverlayView.swift in Sources */,
+				323846A402397D5FA6567A40 /* NetworkBanner.swift in Sources */,
+				5EC0A11E2F1B4C7E9A3D6B21 /* SecurityViews.swift in Sources */,
+				0FDC325B5DD366974B775A4F /* HomeView.swift in Sources */,
+				6DBEBF88E47141CEA85703B2 /* MainWalletView.swift in Sources */,
+				FBF89CFCD97E34CFCEBA9D53 /* TransactionDetailView.swift in Sources */,
+				A1C10D01E11C10D01E11C211 /* TransactionAccelerationSheet.swift in Sources */,
+				AA7B51D45032A440737DFCBC /* ConfirmAddressView.swift in Sources */,
+				591BCF2350C051A544FCE7AC /* CreateSeedView.swift in Sources */,
+				19D6DA045371B4E0948A021F /* ImportSeedView.swift in Sources */,
+				AB7D03C792B2DCF9D8DDE0A5 /* OnboardingFlowView.swift in Sources */,
+				37416C943F4B4CECFFDE7D60 /* ReceiveView.swift in Sources */,
+				618FC072B35B7086B377175F /* SendReviewView.swift in Sources */,
+				80B051468BB6868C9F7D3E6A /* SendSuccessView.swift in Sources */,
+				7870D8CC6F3376E633A468D0 /* SendView.swift in Sources */,
+				A1C10D01E11C10D01E11C161 /* CoinSelectionSheet.swift in Sources */,
+				A1C10D01E11C10D01E11C165 /* SendDraftStore.swift in Sources */,
+				1F8B7EF0C319062895582A16 /* SettingsView.swift in Sources */,
+				A1C10D01E11C10D01E11C103 /* WatchOnlyKeysView.swift in Sources */,
+				A1C10D01E11C10D01E11C107 /* ImportWIFView.swift in Sources */,
+				A1C10D01E11C10D01E11C111 /* BreakerMarkView.swift in Sources */,
+				A1C10D01E11C10D01E11C169 /* SentSplashAnimationView.swift in Sources */,
+				A1C10D01E11C10D01E11C16E /* TransactionCelebrationView.swift in Sources */,
+				A1C10D01E11C10D01E11C131 /* WalletInfoView.swift in Sources */,
+				A1C10D01E11C10D01E11C133 /* WalletAddressesView.swift in Sources */,
+				A1C10D01E11C10D01E11C174 /* ConsolidateCoinsSheet.swift in Sources */,
+				A1C10D01E11C10D01E11C135 /* WalletSwitcherView.swift in Sources */,
+				A1C10D01E11C10D01E11C141 /* WalletComponents.swift in Sources */,
+				A1C10D01E11C10D01E11C143 /* ImportWatchOnlyView.swift in Sources */,
+				A1C10D01E11C10D01E11C145 /* BitcoinPriceChartView.swift in Sources */,
+				A1C10D01E11C10D01E11C147 /* IncomingTransactionsView.swift in Sources */,
+				A1C10D01E11C10D01E11C163 /* SavedAddressesView.swift in Sources */,
+				7A1100010000000000000003 /* TravelLockView.swift in Sources */,
+				A1C10D01E11C10D01E11C167 /* TorExplorerView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7E400060000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B7E400010000000000000001 /* BreakerWidgetsBundle.swift in Sources */,
+				B7E400010000000000000002 /* BitcoinPriceWidget.swift in Sources */,
+				B7E400010000000000000003 /* BitcoinPriceWidgetView.swift in Sources */,
+				B7E400010000000000000004 /* WidgetPriceStore.swift in Sources */,
+				B7E400010000000000000005 /* BitcoinPriceWidgetIntents.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B7E4000A0000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B7E400050000000000000001 /* BreakerWidgets */;
+			targetProxy = B7E400030000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		B7E4000B0000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Widgets/BreakerWidgets.iOS.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = Widgets/BreakerWidgets.iOS.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Widgets/BreakerWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 104;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BREAKER_BUNDLE_IDENTIFIER).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B7E4000B0000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = Widgets/BreakerWidgets.iOS.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = Widgets/BreakerWidgets.iOS.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Widgets/BreakerWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 104;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_EXPORT_SYMBOLS = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BREAKER_BUNDLE_IDENTIFIER).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_REFLECTION_METADATA_LEVEL = all;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		1C66483DA6070EC3621FA1B3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_OPTIMIZATION = space;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = App/Breaker.iOS.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = App/Breaker.iOS.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = App/Breaker.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 104;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				"INFOPLIST_FILE[sdk=iphoneos*]" = "App/Info-iOS.plist";
+				"INFOPLIST_FILE[sdk=iphonesimulator*]" = "App/Info-iOS.plist";
+				"INFOPLIST_FILE[sdk=macosx*]" = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_EXPORT_SYMBOLS = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BREAKER_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		292785A35CE8D0A3FE31E6D9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = App/Breaker.iOS.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = App/Breaker.iOS.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = App/Breaker.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 104;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				"INFOPLIST_FILE[sdk=iphoneos*]" = "App/Info-iOS.plist";
+				"INFOPLIST_FILE[sdk=iphonesimulator*]" = "App/Info-iOS.plist";
+				"INFOPLIST_FILE[sdk=macosx*]" = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BREAKER_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B191A17B19324AA63940C96F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				BREAKER_BUNDLE_IDENTIFIER = com.artsabintsev.breaker;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DE21653554661CCE91FA5B8F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				BREAKER_BUNDLE_IDENTIFIER = com.artsabintsev.breaker;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = YES;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEPLOYMENT_POSTPROCESSING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_SYMBOLS_PRIVATE_EXTERN = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_FAST_MATH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				STRIP_INSTALLED_PRODUCT = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-Osize";
+				SWIFT_REFLECTION_METADATA_LEVEL = "without-names";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		842594FB8EDBE2391D146132 /* Build configuration list for PBXNativeTarget "Breaker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				292785A35CE8D0A3FE31E6D9 /* Debug */,
+				1C66483DA6070EC3621FA1B3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B7E400090000000000000001 /* Build configuration list for PBXNativeTarget "BreakerWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B7E4000B0000000000000001 /* Debug */,
+				B7E4000B0000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AD7F25183C4F3492C77CCD08 /* Build configuration list for PBXProject "Breaker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B191A17B19324AA63940C96F /* Debug */,
+				DE21653554661CCE91FA5B8F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		6E4F276C3CF8D935B32B340C /* XCLocalSwiftPackageReference "Packages/BitcoinDevKitSlim" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/BitcoinDevKitSlim;
+		};
+		92D714C745B185FB917768A0 /* XCLocalSwiftPackageReference "Packages/WalletCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/WalletCore;
+		};
+		A1C10D01E11C10D01E11C201 /* XCLocalSwiftPackageReference "Packages/TorSlim" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/TorSlim;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B7E400080000000000000001 /* WalletPriceCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 92D714C745B185FB917768A0 /* XCLocalSwiftPackageReference "Packages/WalletCore" */;
+			productName = WalletPriceCore;
+		};
+		B82BD871E89FBE2E7BAA5624 /* WalletCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 92D714C745B185FB917768A0 /* XCLocalSwiftPackageReference "Packages/WalletCore" */;
+			productName = WalletCore;
+		};
+		B842B7A8A44C11C649BC731D /* BitcoinDevKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6E4F276C3CF8D935B32B340C /* XCLocalSwiftPackageReference "Packages/BitcoinDevKitSlim" */;
+			productName = BitcoinDevKit;
+		};
+		A1C10D01E11C10D01E11C202 /* CTorNoLzma */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1C10D01E11C10D01E11C201 /* XCLocalSwiftPackageReference "Packages/TorSlim" */;
+			productName = CTorNoLzma;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 3A360B1527A13AB393EF21EA /* Project object */;
+}

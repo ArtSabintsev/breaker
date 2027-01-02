@@ -1,0 +1,1 @@
+Self-custodial Bitcoin wallet with device-only keys, watch-only tracking, multi-wallet support, coin control, Travel Lock, and built-in Tor.

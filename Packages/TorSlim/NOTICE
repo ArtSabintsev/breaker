@@ -1,0 +1,94 @@
+TorSlim
+Copyright attribution and upstream license notices
+
+This local Swift package (`Packages/TorSlim`) provides a drop-in, size-optimized
+replacement for `iCepa/Tor.framework`'s `CTorNoLzma` product (exposing both the
+`CTorNoLzma` and `TorCore` Objective-C modules), backed by a locally built
+static `tor-slim.xcframework` generated reproducibly by `scripts/build-slim-tor.sh`.
+
+================================================================================
+1. Upstream C Libraries (compiled into `tor-slim.xcframework`)
+================================================================================
+
+Tor 0.4.9.18
+  Upstream URL:     https://dist.torproject.org/tor-0.4.9.18.tar.gz
+  SHA-256:          d40321e3b9fadd8783e2c9d1606586592f2c65184b1c6e81d1fbe3fd586cdc59
+  License:          3-Clause BSD License (see LICENSE in upstream tarball)
+  Copyright:        Copyright (c) 2001-2004, Roger Dingledine
+                    Copyright (c) 2004-2006, Roger Dingledine, Nick Mathewson
+                    Copyright (c) 2007-2026, The Tor Project, Inc.
+  Patch applied:    `Patches/mmap-cache.patch` (tpo/core/tor#40832, Alexander
+                    Færøy, via iCepa/Tor.framework 409.18.1; memory-maps the
+                    microdescriptor journal to reduce iOS dirty RAM footprint).
+
+OpenSSL 4.1.1
+  Upstream URL:     https://github.com/openssl/openssl/releases/download/openssl-4.1.1/openssl-4.1.1.tar.gz
+  SHA-256:          cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62
+  License:          Apache License 2.0 (see LICENSE.txt in upstream tarball)
+  Copyright:        Copyright (c) 1998-2026 The OpenSSL Project Authors
+
+libevent 2.1.13-stable
+  Upstream URL:     https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/libevent-2.1.13-stable.tar.gz
+  SHA-256:          f7e9383b8c0baa81b687e5b5eecc01beefaf1b19b64151d95ed61647fe7a315c
+  License:          3-Clause BSD License (see LICENSE in upstream tarball)
+  Copyright:        Copyright (c) 2000-2007 Niels Provos
+                    Copyright (c) 2007-2026 Niels Provos and Nick Mathewson
+
+================================================================================
+2. Objective-C Wrapper Sources (`Sources/TorCore` & `Sources/CTorNoLzma`)
+================================================================================
+
+iCepa/Tor.framework 409.18.1
+  Upstream URL:     https://github.com/iCepa/Tor.framework (tag 409.18.1)
+  License:          MIT License
+  Copyright:        Copyright (c) 2015-2026 The iCepa Contributors:
+                    Conrad Kramer, Chris Ballinger, Mike Tigas, Benjamin Erhart
+
+  Modifications applied to vendored wrapper sources:
+  - `Sources/CTorNoLzma/TORThread.m`: Fixed VLA off-by-one allocation
+    (`char *argv[argc]` -> `char *argv[argc + 1]`) so writing the terminating
+    `argv[argc] = NULL` stays strictly in bounds.
+  - `Sources/TorCore/TORController.h` & `Sources/TorCore/TORController.m`:
+    Hardened control-channel lifecycle teardown to prevent race conditions
+    during background pause/disconnect.
+
+================================================================================
+3. Size & Hardening Build Modifications (`scripts/build-slim-tor.sh`)
+================================================================================
+
+Relative to `iCepa/Tor.framework` 409.18.1 `tor-nolzma.xcframework`:
+  1. Compiled OpenSSL, libevent, and Tor with `-Oz -fno-asynchronous-unwind-tables
+     -fno-unwind-tables -fvisibility=hidden -fstack-protector-strong` (and
+     `-mbranch-protection=standard` on arm64), and stripped the unconditional
+     `-fasynchronous-unwind-tables` flag appended by Tor's configure script.
+     This eliminates ~403 KB of linked `__TEXT,__eh_frame` tables and ~197 KB
+     of exported symbol trie overhead in `__LINKEDIT`, while preserving stack
+     canaries and ARM64 branch protection.
+  2. Configured OpenSSL 4.1.1 with `no-asm` (matching upstream Tor.framework's
+     macOS arm64/x86_64 and iOS Simulator x86_64 builds) and disabled unused
+     protocols, ciphers, KDFs, post-quantum algorithms, error string tables,
+     and file paths (`no-shared no-module no-dso no-autoload-config no-legacy
+     no-apps no-docs no-tests no-demos no-ui-console no-async no-comp no-zlib
+     no-zstd no-brotli no-ktls no-tls1 no-tls1_1 no-dtls no-dgram no-quic
+     no-ech no-http no-srtp no-sctp no-cms no-cmp no-ocsp no-ts no-srp no-ct
+     no-psk no-nextprotoneg no-ssl-trace no-sslkeylog no-trace no-gost no-aria
+     no-bf no-blake2 no-camellia no-cast no-des no-dsa no-idea no-md2 no-md4
+     no-mdc2 no-rc2 no-rc4 no-rc5 no-rmd160 no-seed no-sm2 no-sm3 no-sm4
+     no-whirlpool no-argon2 no-scrypt no-siphash no-ocb no-siv no-cmac
+     no-integrity-only-ciphers no-ml-kem no-ml-dsa no-slh-dsa no-lms
+     no-kbkdf no-krb5kdf no-ikev2kdf no-pvkkdf no-snmpkdf no-srtpkdf
+     no-sshkdf no-sskdf no-x942kdf no-x963kdf no-hmac-drbg-kdf no-ec2m
+     no-ec_explicit_curves no-ec_nistp_64_gcc_128 no-tls-deprecated-ec
+     no-rfc3779 no-err no-filenames no-multiblock no-default-thread-pool
+     no-fips no-fips-securitychecks no-fips-post no-fips-jitter no-jitter
+     no-weak-ssl-ciphers`), retaining full TLS 1.2/1.3, X25519/Ed25519/P-256/
+     RSA/DH, AES-CTR/AES-GCM/ChaCha20-Poly1305, SHA-1/SHA-256/SHA-512/SHA-3,
+     HMAC, and HKDF support required by Tor 0.4.9.18.
+  3. Configured Tor 0.4.9.18 as a client-only static library (`--disable-module-relay
+     --disable-module-dirauth --disable-module-pow --disable-lzma --disable-zstd
+     --disable-unittests --disable-manpage --disable-html-manual --disable-asciidoc
+     --disable-system-torrc --disable-seccomp --disable-libscrypt`).
+  4. Configured all libraries with `--prefix=/usr` (`--openssldir=/etc/ssl` for
+     OpenSSL), `DESTDIR` staging, `-ffile-prefix-map`, and sanitized
+     `CONFIG_FLAGS` in `orconfig.h` so zero local developer paths (`/Users/...`)
+     are embedded in the built static archives.

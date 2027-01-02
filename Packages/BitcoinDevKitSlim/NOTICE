@@ -1,0 +1,64 @@
+BitcoinDevKitSlim
+Copyright attribution and upstream license notices
+
+This local Swift package (`Packages/BitcoinDevKitSlim`) contains UniFFI-generated
+Swift bindings and (when built locally via `scripts/build-slim-bdk.sh`) a
+size-optimized, network-hardened binary XCFramework compiled from upstream
+Bitcoin Dev Kit:
+
+  Upstream project: Bitcoin Dev Kit (`bitcoindevkit/bdk-ffi`)
+  Upstream version: v3.2.0
+  Upstream commit:  f18b1896142aedfc033d40f6529dde389976eeae
+  Upstream URL:     https://github.com/bitcoindevkit/bdk-ffi
+  Upstream license: Dual-licensed under MIT OR Apache-2.0
+                    - https://github.com/bitcoindevkit/bdk-ffi/blob/v3.2.0/LICENSE-MIT
+                    - https://github.com/bitcoindevkit/bdk-ffi/blob/v3.2.0/LICENSE-APACHE
+
+Upstream copyright:
+  Copyright (c) 2020-2026 Bitcoin Dev Kit Developers
+
+Modifications applied by `scripts/build-slim-bdk.sh` relative to upstream
+`bitcoindevkit/bdk-ffi` v3.2.0:
+  1. `bdk_chain` (`0.23.4`) configured with `modern_sqlite` to link Apple's
+     system `libsqlite3.dylib` instead of bundling SQLite.
+  2. `secp256k1` configured with the `lowmemory` feature.
+  3. `bdk_kyoto` (BIP157/158 compact block filters) omitted from the build
+     (`mod kyoto` and `CbfError` removed).
+  4. `bdk_esplora` pinned to `=0.22.3` and configured with
+     `blocking-https-native` (Apple Security.framework) instead of a second
+     rustls stack.
+  5. `electrum-client` (`0.25.2`) patched with a `use-native-tls` transport
+     adapter (`src/stream.rs`, `src/raw_client.rs`, `src/client.rs`,
+     `src/types.rs`, `src/lib.rs`, `Cargo.toml`) backed by Apple
+     Security.framework (`native-tls`, TLS 1.2+, strict certificate chain and
+     hostname validation when `validate_domain == true`, supporting both direct
+     TCP+TLS and SOCKS5/Tor+TLS), replacing `rustls`, `ring`, `webpki`, and
+     `webpki-roots` completely.
+  6. `electrum-client` security patch (`src/raw_client.rs`): bounds JSON-RPC
+     response line reads to 32 MiB to prevent unbounded OOM denial of service.
+  7. `esplora-client` (`0.12.3`) security patch (`src/blocking.rs`): disables
+     HTTP redirects (`with_follow_redirects(false)`, preventing HTTPS->HTTP
+     downgrade and loopback SSRF) and enforces 64 KiB header and 8 KiB
+     status-line caps on both GET and POST requests.
+  8. `minreq` (`2.14.1`) defense-in-depth security patches (`src/request.rs`
+     and `src/response.rs`): enforces safe defaults (`follow_redirects: false`,
+     `max_redirects: 0`, `max_headers_size: 64 KiB`, `max_status_line_len:
+     8 KiB`) and caps HTTP response body allocation at 32 MiB.
+  9. `bdk-ffi` built with `crate-type = ["cdylib", "staticlib"]` (removing
+     `rlib`) so Cargo executes full cross-crate fat LTO (`lto = "fat"`,
+     `opt-level = "z"`, `codegen-units = 1`, `panic = "abort"`), and `strip -S`
+     removes leftover DWARF and sysroot `compiler_builtins` `__LLVM,__bitcode`
+     sections from `libbdkffi.a`. Path remapping (`--remap-path-prefix` in
+     `RUSTFLAGS` and `-ffile-prefix-map` in `CFLAGS`) prevents local developer
+     home/workspace paths from being embedded in compiled static libraries, and
+     C units compile with `-Os -fno-asynchronous-unwind-tables`.
+  10. UniFFI-generated Swift bindings (`Sources/BitcoinDevKit/BitcoinDevKit.swift`)
+      finalize concrete FFI classes (`public final class`) and drop unused
+      `<Class>Protocol` witness conformances (preserving callback-interface
+      protocols), and `Package.swift` enables `-Osize -Xfrontend -internalize-at-link`
+      in Release builds so the linker dead-strips unused bindings and FFI symbols.
+
+Transitive Rust crate dependencies retain their respective open-source licenses
+as declared in upstream `bdk-ffi` v3.2.0 (`Cargo.lock`) and the Apple
+`native-tls` / `security-framework` crates resolved for `blocking-https-native`
+and `use-native-tls`.

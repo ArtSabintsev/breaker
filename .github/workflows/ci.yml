@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  wallet-core-tests:
+    name: WalletCore Unit Tests
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Swift toolchain
+        run: swift --version
+
+      - name: Run WalletCore tests
+        run: swift test --package-path Packages/WalletCore
+
+  script-hygiene:
+    name: Script & Config Lint
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Lint shell, Python, Ruby, and pbxproj syntax
+        run: |
+          bash -n scripts/build-slim-bdk.sh
+          bash -n scripts/build-slim-tor.sh
+          python3 -m py_compile scripts/set-testflight-compliance.py scripts/check-testflight-crashes.py scripts/submit-appstore.py
+          ruby -c fastlane/Fastfile
+          plutil -lint Breaker.xcodeproj/project.pbxproj

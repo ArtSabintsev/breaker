@@ -1,0 +1,7 @@
+app_id = ENV["APP_IDENTIFIER"].to_s.strip
+raise "Set APP_IDENTIFIER in the environment before running Fastlane." if app_id.empty?
+
+app_identifier(app_id)
+
+apple_team_id = ENV["APPLE_TEAM_ID"].to_s.strip
+team_id(apple_team_id) unless apple_team_id.empty?
